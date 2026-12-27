@@ -70,7 +70,7 @@
     /* Minimal Top Header */
     header.app-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
@@ -91,10 +91,10 @@
     }
 
     .week-subtitle-line {
-      margin-top: 3px;
+      margin-top: 4px;
       color: var(--teal);
-      font-size: 0.81rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -108,27 +108,22 @@
       flex-shrink: 0;
     }
 
+    /* Modern Pill Styling for All Interactive Buttons */
     .ghost-icon-btn {
-      min-width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      height: 38px;
+      border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--subtle-line);
       color: var(--teal);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0 11px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0 15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-    }
-
-    .ghost-icon-btn.icon-only {
-      padding: 0;
-      width: 40px;
     }
 
     .ghost-icon-btn:active {
@@ -137,8 +132,8 @@
     }
 
     .ui-svg {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -185,17 +180,17 @@
     .week-nav-group {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .week-step-btn {
-      width: 34px;
+      width: 32px;
       height: 32px;
-      border-radius: 9px;
+      border-radius: 999px;
       border: none;
       background: var(--canvas);
       color: var(--navy);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -205,8 +200,8 @@
 
     .today-jump-btn {
       height: 32px;
-      padding: 0 10px;
-      border-radius: 9px;
+      padding: 0 13px;
+      border-radius: 999px;
       border: none;
       background: var(--teal-tint);
       color: var(--teal);
@@ -241,7 +236,7 @@
     .day-pill {
       border: none;
       background: transparent;
-      border-radius: 13px;
+      border-radius: 999px;
       padding: 7px 2px 6px;
       display: flex;
       flex-direction: column;
@@ -254,14 +249,14 @@
     }
 
     .day-pill .dow {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
     }
 
     .day-pill .dom {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       width: 28px;
       height: 28px;
@@ -401,7 +396,7 @@
 
     .task-main-tap {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       cursor: pointer;
       min-height: 44px;
@@ -417,7 +412,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 2px;
       color: var(--navy);
       font-size: 0.88rem;
       font-weight: 800;
@@ -445,7 +439,7 @@
 
     .task-header-line {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
@@ -466,7 +460,7 @@
     .task-meta-line {
       font-size: 0.79rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 5px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -474,18 +468,24 @@
     }
 
     .meta-tag {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       background: var(--blue-tint);
       color: var(--teal);
     }
 
+    .meta-tag.distance-tag {
+      background: var(--blue-tint);
+      color: var(--teal);
+      border: 1px solid var(--blue-border);
+    }
+
     .meta-tag.ratio-tag {
       background: var(--teal);
       color: var(--white);
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
     }
 
     .meta-tag.synced-tag {
@@ -517,7 +517,7 @@
       color: var(--teal);
       border: none;
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
@@ -561,7 +561,7 @@
     .sub-check {
       width: 22px;
       height: 22px;
-      border-radius: 7px;
+      border-radius: 50%;
       border: 1.8px solid var(--blue);
       background: var(--white);
       display: flex;
@@ -605,8 +605,8 @@
     .load-role-pill {
       font-size: 0.65rem;
       font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
       text-decoration: none !important;
     }
 
@@ -638,12 +638,13 @@
     }
 
     .text-link-btn {
-      background: none;
-      border: none;
+      background: var(--white);
+      border: 1px solid var(--subtle-line);
+      border-radius: 999px;
       color: var(--teal);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      padding: 4px 6px;
+      padding: 4px 11px;
       cursor: pointer;
     }
 
@@ -697,7 +698,7 @@
       border: 1px solid transparent;
       color: var(--navy);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 0.79rem;
       font-weight: 500;
       cursor: pointer;
@@ -733,29 +734,31 @@
       color: var(--navy);
     }
 
-    /* Mechanical-Visceral Loop Card on Today */
+    /* Mechanical-Visceral Loop Pill Actions on Today */
     .mv-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
       margin-bottom: 10px;
     }
 
     .mv-action-btn {
+      flex: 1;
+      min-width: 102px;
       background: var(--canvas);
-      border: 1px solid rgba(25, 48, 70, 0.1);
-      border-radius: 13px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
+      border: 1px solid rgba(25, 48, 70, 0.11);
+      border-radius: 999px;
+      padding: 9px 12px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       cursor: pointer;
       color: var(--navy);
       font-size: 0.77rem;
       font-weight: 700;
-      min-height: 62px;
+      min-height: 42px;
+      white-space: nowrap;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
@@ -781,9 +784,9 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 10px;
+      padding: 9px 12px;
       background: var(--canvas);
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 6px;
       font-size: 0.8rem;
     }
@@ -798,42 +801,47 @@
       font-weight: 700;
       color: var(--teal);
       background: var(--white);
-      padding: 2px 7px;
-      border-radius: 7px;
+      padding: 2px 9px;
+      border-radius: 999px;
       white-space: nowrap;
       border: 1px solid var(--subtle-line);
     }
 
     .mv-del-btn {
-      background: none;
-      border: none;
+      background: var(--white);
+      border: 1px solid var(--subtle-line);
+      border-radius: 999px;
       color: var(--muted);
-      font-size: 0.88rem;
-      padding: 2px 6px;
+      font-size: 0.82rem;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    /* Segmented Scale Selectors (0-5, 1-7, 0-10) */
+    /* Segmented Scale Pill Selectors */
     .scale-row {
       display: flex;
-      gap: 4px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 2px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .scale-pill {
       flex: 1;
-      min-width: 28px;
-      min-height: 36px;
-      border-radius: 9px;
-      border: 1px solid rgba(25, 48, 70, 0.12);
+      min-width: 26px;
+      min-height: 35px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 48, 70, 0.14);
       background: var(--white);
       color: var(--navy);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 4px 6px;
       text-align: center;
     }
 
@@ -860,11 +868,11 @@
       background: var(--white);
       color: var(--navy);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
-      min-height: 33px;
+      min-height: 34px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -893,7 +901,7 @@
 
     .form-card-block {
       background: var(--canvas);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 13px;
       margin-bottom: 11px;
     }
@@ -906,23 +914,60 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
-    .two-col-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    /* Compact Constrained Timestamp & Duration Boxes (fixes iOS input encroachment!) */
+    .compact-time-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .compact-field-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    input.compact-time-input {
+      width: 126px !important;
+      max-width: 126px !important;
+      min-width: 0 !important;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      text-align: center;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input.compact-mins-input {
+      width: 96px !important;
+      max-width: 96px !important;
+      min-width: 0 !important;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      text-align: center;
     }
 
     textarea, input[type="text"], input[type="number"], input[type="time"], input[type="password"], input[type="date"], select {
       width: 100%;
       background: var(--white);
       border: 1px solid rgba(25, 48, 70, 0.15);
-      border-radius: 11px;
+      border-radius: 14px;
       color: var(--navy);
-      padding: 9px 11px;
+      padding: 9px 12px;
       font-family: inherit;
       font-size: 0.86rem;
+    }
+
+    input[type="text"], input[type="password"], select {
+      border-radius: 999px;
+      padding: 9px 14px;
     }
 
     textarea:focus, input:focus, select:focus {
@@ -930,14 +975,14 @@
       border-color: var(--teal);
     }
 
-    /* Buttons */
+    /* Pill Buttons Across the Entire App */
     .btn {
       min-height: 40px;
       background: var(--teal);
       color: var(--white);
       border: none;
-      border-radius: 12px;
-      padding: 9px 15px;
+      border-radius: 999px;
+      padding: 9px 18px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
@@ -947,10 +992,14 @@
       gap: 6px;
     }
 
+    .btn:active {
+      transform: scale(0.97);
+    }
+
     .btn-secondary {
       background: var(--canvas);
       color: var(--navy);
-      border: 1px solid rgba(25, 48, 70, 0.12);
+      border: 1px solid rgba(25, 48, 70, 0.13);
     }
 
     .btn-sage {
@@ -964,10 +1013,10 @@
     }
 
     .btn-small {
-      min-height: 33px;
-      padding: 5px 11px;
-      font-size: 0.75rem;
-      border-radius: 9px;
+      min-height: 34px;
+      padding: 5px 14px;
+      font-size: 0.76rem;
+      border-radius: 999px;
     }
 
     .btn-row {
@@ -977,12 +1026,12 @@
       margin-top: 10px;
     }
 
-    /* Log Sub-Tabs & Doctor Visit Summary Stats */
+    /* Log Sub-Tabs (Pill Style) & Doctor Visit Summary Stats */
     .subtab-bar {
       display: flex;
       background: var(--surface);
       padding: 4px;
-      border-radius: 13px;
+      border-radius: 999px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
       gap: 4px;
@@ -995,8 +1044,8 @@
       color: var(--muted);
       font-size: 0.79rem;
       font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
@@ -1014,7 +1063,7 @@
 
     .kpi-box {
       background: var(--canvas);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 10px 9px;
       text-align: center;
     }
@@ -1055,7 +1104,7 @@
       border: 1px solid var(--subtle-line);
     }
 
-    /* Run Plan Top Bar, Completed Weeks Toggle & Dynamic Cards */
+    /* Run Plan Top Bar, Completed Weeks Pill Toggle & Dynamic Cards */
     .plan-toolbar {
       display: flex;
       align-items: center;
@@ -1068,12 +1117,12 @@
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--subtle-line);
-      border-radius: 14px;
-      padding: 11px 14px;
+      border-radius: 999px;
+      padding: 10px 16px;
       margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
       color: var(--teal);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1114,7 +1163,7 @@
       padding: 7px 9px;
     }
 
-    /* Slide-Up Modal Sheets */
+    /* Slide-Up Modal Sheets With Frozen Top Header + Scrollable Body */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1135,11 +1184,27 @@
       background: var(--surface);
       width: 100%;
       max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
+      max-height: 88vh;
       border-radius: 24px 24px 0 0;
-      padding: 16px 16px calc(var(--safe-bottom) + 22px);
       box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-frozen-header {
+      flex-shrink: 0;
+      background: var(--surface);
+      padding: 12px 16px 12px;
+      border-bottom: 1px solid var(--subtle-line);
+      z-index: 2;
+    }
+
+    .modal-scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px calc(var(--safe-bottom) + 22px);
     }
 
     .sheet-handle {
@@ -1147,7 +1212,7 @@
       height: 4px;
       background: rgba(25, 48, 70, 0.16);
       border-radius: 999px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
     }
 
     .field-label {
@@ -1187,8 +1252,8 @@
       gap: 3px;
       cursor: pointer;
       min-height: 46px;
-      padding: 4px 12px;
-      border-radius: 12px;
+      padding: 4px 14px;
+      border-radius: 999px;
     }
 
     .tab-btn.active {
@@ -1243,18 +1308,12 @@
     <header class="app-header">
       <div class="title-stack">
         <h1 class="app-title" id="headerDateHeading">Today</h1>
-        <div class="week-subtitle-line" id="weekSummaryLine">Week 1 of 35 · Run:Walk 3:1</div>
+        <div class="week-subtitle-line" id="weekSummaryLine"></div>
       </div>
       <div class="header-actions">
-        <button class="ghost-icon-btn" id="headerSyncBtn" onclick="onHeaderStravaTap()" title="Sync Strava">
+        <button class="ghost-icon-btn" id="headerSyncBtn" onclick="openSettingsModal()" title="Strava &amp; Settings">
           <span class="sync-dot" id="stravaDot" style="display:none;"></span>
-          <span id="headerSyncLabel">Sync</span>
-        </button>
-        <button class="ghost-icon-btn icon-only" onclick="openSettingsModal()" aria-label="Settings" title="Settings">
-          <svg class="ui-svg" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
+          <span id="headerSyncLabel">Strava</span>
         </button>
       </div>
     </header>
@@ -1304,25 +1363,25 @@
 
       <!-- MECHANICAL-VISCERAL LOOP TRACKER (Timestamped Events + Daily Signals) -->
       <div class="surface-card">
-        <div class="surface-header" style="margin-bottom:8px;">
+        <div class="surface-header" style="margin-bottom:10px;">
           <div>
             <h2 class="surface-title">Mechanical-Visceral Tracker</h2>
-            <div class="subtle" id="bmGapBanner">Timestamped GI, pelvic &amp; 48h load log</div>
+            <div class="subtle" id="bmGapBanner">Timestamped GI, pelvic &amp; interventions</div>
           </div>
           <button class="cue-pill-btn" onclick="openVisitSummaryFromToday()">48h Report</button>
         </div>
 
         <div class="mv-quick-grid">
           <button class="mv-action-btn primary-bm" onclick="openMvEventModal('bm')">
-            <svg class="ui-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg class="ui-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span>+ Log BM</span>
           </button>
           <button class="mv-action-btn flare-btn" onclick="openMvEventModal('flare')">
-            <svg class="ui-svg" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
             <span>+ Log Flare</span>
           </button>
           <button class="mv-action-btn" onclick="openMvDailyModal()">
-            <svg class="ui-svg" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <span>Daily Signals</span>
           </button>
         </div>
@@ -1330,7 +1389,7 @@
         <!-- Timestamped BMs & Flares Logged Today -->
         <div id="mvTimelineContainer"></div>
 
-        <!-- Summary Pills of Daily Signals (Pelvic, Recovery, Diet/Meds, Stress) -->
+        <!-- Summary Pills of Daily Signals -->
         <div id="mvDailySummaryChips"></div>
 
         <!-- Quick Free-Text Clinical Note -->
@@ -1386,7 +1445,7 @@
               <h2 class="surface-title">Specialist Visit Summary</h2>
               <div class="subtle">Colorectal · GI · Pelvic Floor PT</div>
             </div>
-            <div style="display:flex;gap:4px;">
+            <div style="display:flex;gap:5px;">
               <button class="btn btn-small" id="rangeBtn30" onclick="setVisitRange(30)">30d</button>
               <button class="btn btn-secondary btn-small" id="rangeBtn90" onclick="setVisitRange(90)">90d</button>
             </div>
@@ -1404,7 +1463,7 @@
           <div class="surface-header" style="margin-bottom:8px;">
             <div>
               <h2 class="surface-title">48-Hour Flare Lookbacks</h2>
-              <div class="subtle">Auto-pulls 2 days of load, stress &amp; recovery before each flare</div>
+              <div class="subtle">Auto-pulls 2 days of workouts, PT &amp; interventions before each flare</div>
             </div>
           </div>
           <div id="flareLookbackList"></div>
@@ -1430,83 +1489,93 @@
   <!-- MODAL 1: TIMESTAMPED EVENT LOGGER (BOWEL MOVEMENT OR ANORECTAL/VASCULAR FLARE) -->
   <div class="modal-backdrop" id="mvEventModal" onclick="closeOnBackdrop(event, 'mvEventModal')">
     <div class="modal-sheet">
-      <div class="sheet-handle"></div>
-      <div class="surface-header" style="margin-bottom:10px;">
-        <h2 class="surface-title" id="mvEventModalTitle" style="font-size:1.06rem;">Log Timestamped Event</h2>
-        <button class="btn btn-secondary btn-small" onclick="closeModalById('mvEventModal')">Cancel</button>
+      <div class="modal-frozen-header">
+        <div class="sheet-handle"></div>
+        <div class="surface-header" style="margin-bottom:0;">
+          <h2 class="surface-title" id="mvEventModalTitle" style="font-size:1.05rem;">Log Event</h2>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-secondary btn-small" onclick="closeModalById('mvEventModal')">Cancel</button>
+            <button type="button" class="btn btn-small" id="mvEventHeaderDoneBtn" onclick="saveMvEventDraft()">Done</button>
+          </div>
+        </div>
       </div>
-      <div id="mvEventModalBody"></div>
+      <div class="modal-scroll-body" id="mvEventModalBody"></div>
     </div>
   </div>
 
-  <!-- MODAL 2: DAILY MECHANICAL-VISCERAL SIGNALS (SECTIONS 2E, 3, 4, 5, 6) -->
+  <!-- MODAL 2: DAILY LOOP SIGNALS (FROZEN TOP HEADER) -->
   <div class="modal-backdrop" id="mvDailyModal" onclick="closeOnBackdrop(event, 'mvDailyModal')">
     <div class="modal-sheet">
-      <div class="sheet-handle"></div>
-      <div class="surface-header" style="margin-bottom:8px;">
-        <div>
-          <h2 class="surface-title" style="font-size:1.06rem;">Daily Loop Signals</h2>
-          <div class="subtle" id="mvDailyModalDateSub">Pelvic floor · 48h Load · Recovery · Diet &amp; Meds</div>
+      <div class="modal-frozen-header">
+        <div class="sheet-handle"></div>
+        <div class="surface-header" style="margin-bottom:0;">
+          <div>
+            <h2 class="surface-title" style="font-size:1.05rem;">Daily Loop Signals</h2>
+            <div class="subtle" id="mvDailyModalDateSub">Saves automatically</div>
+          </div>
+          <button type="button" class="btn btn-small" onclick="closeModalById('mvDailyModal')">Done</button>
         </div>
-        <button class="btn btn-small" onclick="closeModalById('mvDailyModal')">Done</button>
       </div>
-      <div id="mvDailyModalBody"></div>
+      <div class="modal-scroll-body" id="mvDailyModalBody"></div>
     </div>
   </div>
 
-  <!-- MODAL 3: SETTINGS SHEET (Strava API, Re-Entry Week Offset, JSON Backup) -->
+  <!-- MODAL 3: STRAVA & SETTINGS SHEET (FROZEN TOP HEADER) -->
   <div class="modal-backdrop" id="settingsModal" onclick="closeOnBackdrop(event, 'settingsModal')">
     <div class="modal-sheet">
-      <div class="sheet-handle"></div>
-      <div class="surface-header">
-        <h2 class="surface-title" style="font-size:1.08rem;">Settings &amp; Strava Sync</h2>
-        <button class="btn btn-secondary btn-small" onclick="closeModalById('settingsModal')">Done</button>
+      <div class="modal-frozen-header">
+        <div class="sheet-handle"></div>
+        <div class="surface-header" style="margin-bottom:0;">
+          <h2 class="surface-title" style="font-size:1.05rem;">Strava &amp; Settings</h2>
+          <button type="button" class="btn btn-small" onclick="closeModalById('settingsModal')">Done</button>
+        </div>
       </div>
-
-      <div style="padding:12px;background:var(--canvas);border-radius:14px;margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:0.88rem;">Strava Auto-Sync</strong>
-          <span class="meta-tag" id="stravaBadgePill">Not Connected</span>
-        </div>
-        <div class="subtle" id="stravaStatusSubtitle" style="margin-top:3px;">
-          Syncs Runs, Bike Commutes/Rides, Yoga/Flow &amp; PT into your 48-hour trigger log.
-        </div>
-
-        <label class="field-label" for="stravaClientId">Client ID</label>
-        <input type="text" id="stravaClientId" inputmode="numeric" placeholder="e.g. 123456" oninput="saveStravaCreds()" />
-
-        <label class="field-label" for="stravaClientSecret">Client Secret</label>
-        <input type="password" id="stravaClientSecret" placeholder="Paste Client Secret" oninput="saveStravaCreds()" />
-
-        <div class="btn-row">
-          <button class="btn btn-small" onclick="startStravaOAuth()">1. Authorize Strava</button>
-          <button class="btn btn-sage btn-small" onclick="syncStravaActivities(false)">2. Sync Recent</button>
-        </div>
-
-        <details style="margin-top:10px;">
-          <summary class="subtle" style="cursor:pointer;font-weight:600;">Manual Refresh Token &amp; Disconnect</summary>
-          <input type="password" id="stravaManualRefresh" style="margin-top:8px;" placeholder="Optional: Paste Refresh Token directly" oninput="saveManualRefreshToken(this.value)" />
-          <div class="btn-row">
-            <button class="btn btn-secondary btn-small" onclick="disconnectStrava()">Disconnect Strava</button>
+      <div class="modal-scroll-body">
+        <div style="padding:12px;background:var(--canvas);border-radius:16px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.88rem;">Strava Auto-Sync</strong>
+            <span class="meta-tag" id="stravaBadgePill">Not Connected</span>
           </div>
-        </details>
-      </div>
+          <div class="subtle" id="stravaStatusSubtitle" style="margin-top:3px;">
+            Syncs Runs, Rides, Yoga/Flow &amp; PT into your 48-hour trigger log.
+          </div>
 
-      <div style="padding:12px;background:var(--canvas);border-radius:14px;margin-bottom:14px;">
-        <strong style="font-size:0.88rem;">Schedule Mode / Missed-Week Re-Entry</strong>
-        <div class="subtle" style="margin-top:3px;">Mon Dec 28, 2026 = Week 1. Shift active week backward if repeating a week after missed runs.</div>
-        <select id="weekOffsetSelect" style="margin-top:8px;" onchange="updateWeekOffset(this.value)"></select>
-      </div>
+          <label class="field-label" for="stravaClientId">Client ID</label>
+          <input type="text" id="stravaClientId" inputmode="numeric" placeholder="e.g. 123456" oninput="saveStravaCreds()" />
 
-      <div style="padding:12px;background:var(--canvas);border-radius:14px;">
-        <strong style="font-size:0.88rem;">Full Device Backup</strong>
-        <div class="subtle" style="margin-top:3px;">Save or restore all training logs, timestamped GI/flare events, and custom PT cues.</div>
-        <div class="btn-row">
-          <button class="btn btn-secondary btn-small" onclick="exportFullJSON()">Download Backup</button>
-          <label class="btn btn-secondary btn-small" style="cursor:pointer;">
-            Restore Backup
-            <input type="file" accept=".json" style="display:none;" onchange="importFullJSON(event)" />
-          </label>
+          <label class="field-label" for="stravaClientSecret">Client Secret</label>
+          <input type="password" id="stravaClientSecret" placeholder="Paste Client Secret" oninput="saveStravaCreds()" />
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-small" onclick="startStravaOAuth()">1. Authorize Strava</button>
+            <button type="button" class="btn btn-sage btn-small" onclick="syncStravaActivities(false)">2. Sync Now</button>
+          </div>
+
+          <details style="margin-top:10px;">
+            <summary class="subtle" style="cursor:pointer;font-weight:600;">Manual Refresh Token &amp; Disconnect</summary>
+            <input type="password" id="stravaManualRefresh" style="margin-top:8px;" placeholder="Optional: Paste Refresh Token directly" oninput="saveManualRefreshToken(this.value)" />
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-small" onclick="disconnectStrava()">Disconnect Strava</button>
+            </div>
+          </details>
+        </div>
+
+        <div style="padding:12px;background:var(--canvas);border-radius:16px;margin-bottom:14px;">
+          <strong style="font-size:0.88rem;">Schedule Mode / Missed-Week Re-Entry</strong>
+          <div class="subtle" style="margin-top:3px;">Mon Dec 28, 2026 = Week 1. Shift active week backward if repeating a week after missed runs.</div>
+          <select id="weekOffsetSelect" style="margin-top:8px;" onchange="updateWeekOffset(this.value)"></select>
+        </div>
+
+        <div style="padding:12px;background:var(--canvas);border-radius:16px;">
+          <strong style="font-size:0.88rem;">Full Device Backup</strong>
+          <div class="subtle" style="margin-top:3px;">Save or restore all training logs, timestamped GI/flare events, and custom PT cues.</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-small" onclick="exportFullJSON()">Download Backup</button>
+            <label class="btn btn-secondary btn-small" style="cursor:pointer;">
+              Restore Backup
+              <input type="file" accept=".json" style="display:none;" onchange="importFullJSON(event)" />
+            </label>
+          </div>
         </div>
       </div>
     </div>
@@ -2505,6 +2574,13 @@
         "desc": "Liquid / watery"
       }
     ],
+    "gasLevels": [
+      "None",
+      "Minimal",
+      "Annoying",
+      "Painful",
+      "Debilitating"
+    ],
     "gasTiming": [
       "Morning waking",
       "Post-meal",
@@ -2520,35 +2596,18 @@
     ],
     "sleepDisruptions": [
       "Woke from lower back stiffness",
-      "Woke from morning / nocturnal gas"
+      "Woke from hip pain"
     ],
-    "surfaces": [
-      "Road / pavement",
-      "Trail / dirt",
-      "Track",
-      "Treadmill",
-      "Rolling hills"
-    ],
-    "recoveryChecks": [
-      {
-        "id": "sitz",
-        "label": "Warm sitz bath / soak immediately after"
-      },
-      {
-        "id": "heat",
-        "label": "Tailbone heat applied"
-      },
-      {
-        "id": "supine",
-        "label": "Supine decompression (Legs-Up-the-Wall / Wind-Relieving)"
-      }
-    ],
-    "foodTags": [
-      "Soothing soluble staples (polenta / oats / cooked greens)",
-      "Heavy raw insoluble greens",
-      "High-FODMAP trigger",
-      "Beans / legumes",
-      "Fermented / kombucha"
+    "interventions": [
+      "Bath - Morning",
+      "Bath - Mid-Day",
+      "Bath - Evening",
+      "Bath - Post Exercise",
+      "Heating Pad",
+      "Cold Compress",
+      "Medicated Wipes",
+      "Balm",
+      "Medication"
     ],
     "medSofteners": [
       "MiraLAX",
@@ -2556,23 +2615,9 @@
       "Docusate",
       "Psyllium / soluble fiber"
     ],
-    "medTopicals": [
-      "Hydrocortisone (OTC)",
-      "Lidocaine",
-      "Witch hazel",
-      "Nifedipine (Rx)",
-      "Nitroglycerin (Rx)"
-    ],
-    "medNsaids": [
-      "Ibuprofen / Advil",
-      "Naproxen / Aleve",
-      "Aspirin",
-      "Acetaminophen (non-NSAID)"
-    ],
     "disruptors": [
       "Travel",
       "Hosting guests",
-      "Skipped PT day",
       "Poor sleep"
     ]
   }
@@ -2627,36 +2672,33 @@
       return `${h12}:${String(mRaw || 0).padStart(2, "0")} ${ampm}`;
     }
 
+    function migrateLegacyGasLevel(val) {
+      if (typeof val === "string" && MV.gasLevels.includes(val)) return val;
+      if (typeof val === "number") {
+        if (val === 0) return "None";
+        if (val <= 2) return "Minimal";
+        if (val <= 5) return "Annoying";
+        if (val <= 7) return "Painful";
+        return "Debilitating";
+      }
+      return null;
+    }
+
     function defaultMvDaily() {
       return {
-        // 2E. Gas & Bloating
-        gasSeverity: null,
+        // 1. Musculoskeletal & Sleep Disruption
+        mskTension: [],
+        sleepDisruption: [],
+        // 2. Gas & Bloating (None / Minimal / Annoying / Painful / Debilitating)
+        gasLevel: null,
         gasTiming: [],
         borborygmi: false,
-        // 3. Musculoskeletal & Pelvic Floor
-        mskTension: [],
-        pelvicClenching: null, // true / false / null
-        sleepDisruption: [],
-        // 4. Activity & Mechanical Load + Post-Activity Recovery
-        runDistanceMi: "",
-        runRatioUsed: "",
-        runSurface: "",
-        runElevationFt: "",
-        bikeCommuteMins: "",
-        prolongedSitting: false, // >1 hr uninterrupted desk sitting
-        recovery: { sitz: false, heat: false, supine: false },
-        // 5. Diet, Hydration & Medications
-        fluidOz: "",
-        electrolytes: false,
-        lastMealTime: "",
-        bedTime: "",
-        foodTags: [],
+        // 3. Interventions & Osmotics / Stool Softeners
+        interventions: [],
+        medicationList: "",
         softeners: [],
         softenerDose: "",
-        topicals: [],
-        nsaids: [],
-        // 6. Nervous System & Context
-        stressLevel: null, // 1..5
+        // 4. Routine Disruptors
         disruptors: []
       };
     }
@@ -2761,7 +2803,7 @@
     let ptDrawerOverrides = {};
     let activeLogSubtab = "visit";
     let visitRangeDays = 30;
-    let draftEvent = null; // Holds temporary state inside the BM / Flare modal
+    let draftEvent = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -2791,10 +2833,32 @@
       if (!l.taskMeta) l.taskMeta = {};
       if (!l.ptExercises) l.ptExercises = {};
       if (!Array.isArray(l.mvEvents)) l.mvEvents = [];
+
+      const rawMv = l.mvDaily || {};
+      const migratedGas = rawMv.gasLevel !== undefined
+        ? migrateLegacyGasLevel(rawMv.gasLevel)
+        : migrateLegacyGasLevel(rawMv.gasSeverity);
+
+      // Clean out removed legacy options if present
+      const cleanSleep = Array.isArray(rawMv.sleepDisruption)
+        ? rawMv.sleepDisruption.filter(s => MV.sleepDisruptions.includes(s))
+        : [];
+      const cleanDisruptors = Array.isArray(rawMv.disruptors)
+        ? rawMv.disruptors.filter(d => MV.disruptors.includes(d))
+        : [];
+
       l.mvDaily = {
         ...defaultMvDaily(),
-        ...(l.mvDaily || {}),
-        recovery: { ...defaultMvDaily().recovery, ...((l.mvDaily && l.mvDaily.recovery) || {}) }
+        mskTension: Array.isArray(rawMv.mskTension) ? rawMv.mskTension : [],
+        sleepDisruption: cleanSleep,
+        gasLevel: migratedGas,
+        gasTiming: Array.isArray(rawMv.gasTiming) ? rawMv.gasTiming : [],
+        borborygmi: !!rawMv.borborygmi,
+        interventions: Array.isArray(rawMv.interventions) ? rawMv.interventions : [],
+        medicationList: rawMv.medicationList || "",
+        softeners: Array.isArray(rawMv.softeners) ? rawMv.softeners : [],
+        softenerDose: rawMv.softenerDose || "",
+        disruptors: cleanDisruptors
       };
       return l;
     }
@@ -2807,7 +2871,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Collects all timestamped BMs and Flares across all logged dates, sorted chronologically
     function getAllChronologicalEvents() {
       const all = [];
       Object.keys(state.logs).sort().forEach(iso => {
@@ -2826,7 +2889,6 @@
       return all;
     }
 
-    // Computes hours since last logged BM relative to now (or selected date)
     function getHoursSinceLastBM(referenceMs) {
       const bms = getAllChronologicalEvents().filter(e => e.type === "bm" && e.epochMs <= referenceMs);
       if (!bms.length) return null;
@@ -2950,20 +3012,23 @@
       };
     }
 
-    function parseLongRunMiles(sunText) {
-      if (!sunText) return 0;
-      const totalMatch = sunText.match(/=\s*([\d.]+)\s*mi/i);
-      if (totalMatch) return parseFloat(totalMatch[1]);
-      const m = sunText.match(/([\d.]+)\s*mi/i);
-      return m ? parseFloat(m[1]) : 0;
-    }
-
     function cleanNoteText(note) {
       return String(note || "")
         .replace(/\s*\(matches app's every-4th-week rule\)/i, "")
         .replace(/\(app phase 'Last 10 days' = Aug 17-27\);\s*/i, "");
     }
 
+    function extractDistanceFromFriText(friStr) {
+      const s = String(friStr || "");
+      const mParen = s.match(/\(([\d.]+\s*mi)\)/i);
+      if (mParen) return mParen[1];
+      const mPlain = s.match(/([\d.]+\s*mi)/i);
+      if (mPlain) return mPlain[1];
+      if (s.toLowerCase().includes("htc race")) return "Relay Leg";
+      return "";
+    }
+
+    // Builds clean Today tasks with distanceBadge + numeric ratioBadge ("3:1" / "4:1")
     function getTasksForDate(iso) {
       const d = parseLocalISO(iso);
       const dayShort = DAY_NAMES[d.getDay()];
@@ -2979,29 +3044,37 @@
         })
         .filter(t => t.Day === dayShort);
 
+      // Pre-plan or Post-plan fallback
       if (!wk || ctx.status !== "in_plan") {
-        return baseTasks.map(task => {
+        const fallback = [];
+        baseTasks.forEach(task => {
           const t = { ...task };
-          if (t.Category === "Run" && !t.Task.toLowerCase().startsWith("free")) {
-            t.ratioBadge = "Run:Walk 3:1";
+          if (t.Category === "Run") {
+            if (t.Task.toLowerCase().startsWith("free")) return;
+            const mDist = t.Task.match(/\(([\d.–-]+\s*mi)\)/i);
+            if (mDist) {
+              t.distanceBadge = mDist[1];
+              t.Task = t.Task.replace(/\s*\([\d.–-]+\s*mi\)/i, "").trim();
+            } else if (dayShort === "Sun") {
+              t.distanceBadge = "3.5 mi";
+            }
+            t.ratioBadge = "3:1";
           }
-          return t;
+          fallback.push(t);
         });
+        return fallback;
       }
 
       const ratioColon = formatRatioColon(wk.ratio_run_walk);
-      const sunMiles = parseLongRunMiles(wk.sun_long_run);
-      const heavyWeekendStack = sunMiles >= 8;
       const result = [];
 
       baseTasks.forEach(task => {
         const t = { ...task };
 
         if (dayShort === "Tue" && t.Category === "Run") {
-          t.Task = `Easy run · ${wk.tue_easy_run}`;
-          t.ratioBadge = `Run:Walk ${ratioColon}`;
-          const tueSpecial = (wk.notes || []).filter(n => /tue|warm weather/i.test(n)).map(cleanNoteText);
-          t.Notes = tueSpecial.length ? tueSpecial.join(" · ") : "Conversational Galloway intervals (5:1 optional if fresh)";
+          t.Task = "Easy run";
+          t.distanceBadge = wk.tue_easy_run;
+          t.ratioBadge = ratioColon;
           result.push(t);
           return;
         }
@@ -3010,35 +3083,30 @@
           const friLower = (wk.fri_run || "").toLowerCase();
           if (friLower.startsWith("free")) return;
           if (friLower.includes("htc race day")) {
-            t.Task = wk.fri_run;
+            t.Task = "HTC Race Day (Leg 1)";
             t.Required = "Yes";
-            t.ratioBadge = `Race Day · ${ratioColon}`;
-            t.Notes = "Hood to Coast Relay starts today (Aug 27–28)";
+            t.distanceBadge = "Relay";
+            t.ratioBadge = ratioColon;
             result.push(t);
             return;
           }
-          t.Task = wk.fri_run;
+          t.Task = friLower.includes("run club 5k") ? "Run club 5k" : "Easy run";
           t.Required = "Optional";
-          t.ratioBadge = `Run:Walk ${ratioColon}`;
-          t.Notes = heavyWeekendStack
-            ? `8+ mi long-run weekend: keep very easy or skip`
-            : `Optional 3rd run`;
+          t.distanceBadge = extractDistanceFromFriText(wk.fri_run);
+          t.ratioBadge = ratioColon;
           result.push(t);
           return;
         }
 
         if (dayShort === "Sat" && t.Category === "Yoga") {
           if (wk.week === 35) {
-            t.Task = "HTC Race Day 2 · Relay Legs & Seaside Finish";
+            t.Task = "HTC Race Day 2";
             t.Category = "Run";
             t.Required = "Yes";
-            t.ratioBadge = `Race Day · ${ratioColon}`;
-            t.Notes = "Finish Hood to Coast strong";
+            t.distanceBadge = "Relay";
+            t.ratioBadge = ratioColon;
           } else {
             t.Task = "Power Yoga";
-            if (heavyWeekendStack) {
-              t.Notes = `Keep effort moderate (${wk.sun_long_run} long run tomorrow)`;
-            }
           }
           result.push(t);
           return;
@@ -3046,16 +3114,7 @@
 
         if (dayShort === "Thu" && t.Category === "Flow" && wk.week >= 10 && wk.week <= 26) {
           t.Task = "20 min morning flow (or 15–20 min easy jog)";
-          t.ratioBadge = `Jog option ${ratioColon}`;
-          t.Notes = wk.week === 10
-            ? "After Week 10 PT check-in, may swap for an easy 15–20 min Galloway jog"
-            : "Morning flow or optional 15–20 min easy outdoor jog";
-          result.push(t);
-          return;
-        }
-
-        if (dayShort === "Mon" && t.Category === "Flow" && wk.week >= 19 && wk.week <= 26) {
-          t.Notes = `20 min flow, or 2nd 15–20 min easy jog (${ratioColon}) if recovery is great`;
+          t.ratioBadge = ratioColon;
           result.push(t);
           return;
         }
@@ -3071,16 +3130,16 @@
               {
                 ...t,
                 _id: `${t._id}_am`,
-                Task: `Relay Double (Leg 1) · ${amDist}`,
-                ratioBadge: `Run:Walk ${ratioColon}`,
-                Notes: `Week ${wk.week} relay simulation · Dial in HTC leg ratio`
+                Task: "Relay Double (Leg 1)",
+                distanceBadge: amDist,
+                ratioBadge: ratioColon
               },
               {
                 ...t,
                 _id: `${t._id}_pm`,
-                Task: `Relay Double (Leg 2) · ${pmDist}`,
-                ratioBadge: `Run:Walk ${ratioColon}`,
-                Notes: `6+ hrs after Leg 1 · Practice between-leg fueling & hydration`
+                Task: "Relay Double (Leg 2)",
+                distanceBadge: pmDist,
+                ratioBadge: ratioColon
               }
             );
             return;
@@ -3089,18 +3148,13 @@
           if (sunText.toLowerCase().startsWith("post-race")) {
             t.Task = sunText;
             t.Category = "Recovery";
-            t.Notes = "Hood to Coast complete — gentle walk & recovery";
             result.push(t);
             return;
           }
 
-          t.Task = `Long run · ${sunText}`;
-          t.ratioBadge = wk.week >= 29 && wk.week <= 31
-            ? `Run:Walk ${ratioColon} · Test HTC ratio`
-            : `Run:Walk ${ratioColon}`;
-          const cutNote = wk.is_cutback ? "Cutback week (~1/3 trim) · " : "";
-          const warmNote = (wk.notes || []).find(n => /last substantial|warm weather/i.test(n));
-          t.Notes = `${cutNote}${warmNote ? cleanNoteText(warmNote) : "Easy conversational Galloway intervals"}`;
+          t.Task = "Long run";
+          t.distanceBadge = sunText;
+          t.ratioBadge = ratioColon;
           result.push(t);
           return;
         }
@@ -3111,11 +3165,11 @@
       if (dayShort === "Sat" && wk.sat_pm_run) {
         result.push({
           Day: "Sat",
-          Task: "Back-to-back run · Easy 2 mi",
+          Task: "Back-to-back run",
           Category: "Run",
           Required: "Yes",
-          ratioBadge: `Run:Walk ${ratioColon}`,
-          Notes: "6+ hrs after Power Yoga (back-to-back with Long run)",
+          distanceBadge: "2 mi",
+          ratioBadge: ratioColon,
           _id: "Sat_pm_b2b"
         });
       }
@@ -3218,10 +3272,15 @@
         };
       }
 
+      const isFlare = draftEvent.type === "flare";
       document.getElementById("mvEventModalTitle").textContent =
-        draftEvent.type === "bm" ? "Log Bowel Movement" : "Log Anorectal / Vascular Flare";
+        isFlare ? "Log Anorectal / Vascular Flare" : "Log Bowel Movement";
+      document.getElementById("mvEventHeaderDoneBtn").className =
+        isFlare ? "btn btn-alert btn-small" : "btn btn-small";
+
       renderMvEventModalBody();
       document.getElementById("mvEventModal").classList.add("open");
+      document.getElementById("mvEventModalBody").scrollTop = 0;
     }
 
     function updateDraftField(field, val) {
@@ -3247,7 +3306,7 @@
       saveState();
       closeModalById("mvEventModal");
       renderToday();
-      showToast(draftEvent.type === "bm" ? "BM logged with timestamp" : "Flare logged with timestamp");
+      showToast(draftEvent.type === "bm" ? "BM logged" : "Flare logged");
     }
 
     function deleteMvEvent(iso, evId) {
@@ -3268,14 +3327,15 @@
 
         el.innerHTML = `
           <div class="form-card-block">
-            <div class="two-col-inputs">
-              <div>
+            <div class="compact-time-row">
+              <div class="compact-field-col">
                 <label class="field-label" style="margin-top:0;">Timestamp</label>
-                <input type="time" value="${escapeHtml(draftEvent.time)}" onchange="draftEvent.time=this.value" />
+                <input type="time" class="compact-time-input" value="${escapeHtml(draftEvent.time)}"
+                  onchange="draftEvent.time=this.value" />
               </div>
-              <div>
-                <label class="field-label" style="margin-top:0;">Toilet Time (mins) ${over3Min ? '<span style="color:var(--alert-ink);font-weight:700;">(&gt;3m!)</span>' : ""}</label>
-                <input type="number" min="0" max="60" step="0.5" value="${escapeHtml(draftEvent.toiletMins)}"
+              <div class="compact-field-col">
+                <label class="field-label" style="margin-top:0;">Total Time (mins) ${over3Min ? '<span style="color:var(--alert-ink);font-weight:700;">(&gt;3m!)</span>' : ""}</label>
+                <input type="number" class="compact-mins-input" min="0" max="60" step="0.5" value="${escapeHtml(draftEvent.toiletMins)}"
                   oninput="draftEvent.toiletMins=this.value" onchange="renderMvEventModalBody()" />
               </div>
             </div>
@@ -3326,27 +3386,23 @@
           <label class="field-label">BM Note (optional)</label>
           <input type="text" value="${escapeHtml(draftEvent.note || "")}" placeholder="e.g., Morning waking BM, urgent, or post-coffee..."
             oninput="draftEvent.note=this.value" />
-
-          <div class="btn-row" style="margin-top:14px;">
-            <button type="button" class="btn" style="flex:1;" onclick="saveMvEventDraft()">Save Bowel Movement</button>
-          </div>
         `;
       } else {
-        // Anorectal & Vascular Flare Form
         const showBloodDetails = draftEvent.bloodPresence !== "None";
         el.innerHTML = `
           <div class="form-card-block">
-            <div class="two-col-inputs">
-              <div>
+            <div class="compact-time-row">
+              <div class="compact-field-col">
                 <label class="field-label" style="margin-top:0;">Flare Timestamp</label>
-                <input type="time" value="${escapeHtml(draftEvent.time)}" onchange="draftEvent.time=this.value" />
+                <input type="time" class="compact-time-input" value="${escapeHtml(draftEvent.time)}"
+                  onchange="draftEvent.time=this.value" />
               </div>
-              <div>
+              <div class="compact-field-col" style="flex:1;align-items:flex-end;text-align:right;">
                 <label class="field-label" style="margin-top:0;">Severity: <strong>${draftEvent.severity}/10</strong></label>
                 <div class="subtle">Swelling, throbbing, itch, pain</div>
               </div>
             </div>
-            <div class="field-label">Flare Severity (0–10 Scale)</div>
+            <div class="field-label" style="margin-top:10px;">Flare Severity (0–10 Scale)</div>
             <div class="scale-row">
               ${[0,1,2,3,4,5,6,7,8,9,10].map(n => `
                 <button type="button" class="scale-pill ${draftEvent.severity === n ? (n >= 4 ? "selected-alert" : "selected") : ""}"
@@ -3397,22 +3453,19 @@
           <label class="field-label">Flare Context / Note (optional)</label>
           <input type="text" value="${escapeHtml(draftEvent.note || "")}" placeholder="e.g., Noticed after BM, throbbing while sitting..."
             oninput="draftEvent.note=this.value" />
-
-          <div class="btn-row" style="margin-top:14px;">
-            <button type="button" class="btn btn-alert" style="flex:1;" onclick="saveMvEventDraft()">Save Flare Entry</button>
-          </div>
         `;
       }
     }
 
     // =========================================================================
-    // MODAL 2: DAILY MECHANICAL-VISCERAL SIGNALS (SECTIONS 2E, 3, 4, 5, 6)
+    // MODAL 2: STREAMLINED DAILY LOOP SIGNALS (FROZEN HEADER)
     // =========================================================================
     function openMvDailyModal() {
       ensureDayLog(currentDateISO);
       document.getElementById("mvDailyModalDateSub").textContent = `${currentDateISO} · Saves automatically`;
       renderMvDailyModalBody();
       document.getElementById("mvDailyModal").classList.add("open");
+      document.getElementById("mvDailyModalBody").scrollTop = 0;
     }
 
     function toggleMvArrayItem(arrKey, val) {
@@ -3429,44 +3482,21 @@
 
     function setMvDailyField(key, val, rerenderModal = true) {
       const mv = ensureDayLog(currentDateISO).mvDaily;
-      mv[key] = mv[key] === val && (key === "gasSeverity" || key === "stressLevel") ? null : val;
+      mv[key] = (key === "gasLevel" && mv[key] === val) ? null : val;
       saveState();
       if (rerenderModal) renderMvDailyModalBody();
       renderToday();
     }
 
-    function toggleMvRecovery(recKey) {
-      const mv = ensureDayLog(currentDateISO).mvDaily;
-      mv.recovery[recKey] = !mv.recovery[recKey];
-      saveState();
-      renderMvDailyModalBody();
-      renderToday();
-    }
-
-    function computeMealCutoffHours(lastMealHHMM, bedHHMM) {
-      if (!lastMealHHMM || !bedHHMM) return null;
-      const [mh, mm] = lastMealHHMM.split(":").map(Number);
-      const [bh, bm] = bedHHMM.split(":").map(Number);
-      let mealMins = mh * 60 + mm;
-      let bedMins = bh * 60 + bm;
-      if (bedMins < mealMins) bedMins += 24 * 60; // crossed midnight
-      return ((bedMins - mealMins) / 60);
-    }
-
     function renderMvDailyModalBody() {
       const log = ensureDayLog(currentDateISO);
       const mv = log.mvDaily;
-      const ctx = getPlanContextForDate(currentDateISO);
-      const defaultRatio = ctx.weekObj ? formatRatioColon(ctx.weekObj.ratio_run_walk) : "3:1";
-      const mealGapHrs = computeMealCutoffHours(mv.lastMealTime, mv.bedTime);
-      const mealCutoffFlag = mealGapHrs !== null
-        ? (mealGapHrs < 3 ? `<span style="color:var(--alert-ink);font-weight:700;">${mealGapHrs.toFixed(1)}h before bed (&lt;3h cutoff!)</span>` : `<span style="color:var(--teal);font-weight:700;">${mealGapHrs.toFixed(1)}h window ✓</span>`)
-        : `<span class="subtle">Enter both to check 3h cutoff</span>`;
+      const hasMedSelected = mv.interventions.includes("Medication");
 
       document.getElementById("mvDailyModalBody").innerHTML = `
-        <!-- SECTION 3: MUSCULOSKELETAL & PELVIC FLOOR SIGNALS -->
+        <!-- 1. MUSCULOSKELETAL & SLEEP SIGNALS -->
         <div class="form-card-block">
-          <div class="form-block-title"><span>1. Musculoskeletal &amp; Pelvic Floor Signals</span></div>
+          <div class="form-block-title"><span>1. Musculoskeletal &amp; Sleep Signals</span></div>
           <div class="field-label" style="margin-top:0;">Location &amp; Type of Tension</div>
           <div class="chip-wrap">
             ${MV.mskLocations.map(loc => `
@@ -3475,15 +3505,7 @@
             `).join("")}
           </div>
 
-          <div class="field-label">Subconscious Pelvic / Ab Clenching Caught Today?</div>
-          <div class="chip-wrap">
-            <button type="button" class="choice-chip ${mv.pelvicClenching === true ? "selected-alert" : ""}"
-              onclick="setMvDailyField('pelvicClenching', ${mv.pelvicClenching === true ? "null" : "true"})">Yes — caught gripping/clenching</button>
-            <button type="button" class="choice-chip ${mv.pelvicClenching === false ? "selected-sage" : ""}"
-              onclick="setMvDailyField('pelvicClenching', ${mv.pelvicClenching === false ? "null" : "false"})">No — stayed relaxed</button>
-          </div>
-
-          <div class="field-label">Sleep Disruption</div>
+          <div class="field-label" style="margin-top:11px;">Sleep Disruption</div>
           <div class="chip-wrap">
             ${MV.sleepDisruptions.map(sd => `
               <button type="button" class="choice-chip ${mv.sleepDisruption.includes(sd) ? "selected-alert" : ""}"
@@ -3492,17 +3514,21 @@
           </div>
         </div>
 
-        <!-- SECTION 2E: GAS & BLOATING -->
+        <!-- 2. GAS & BLOATING -->
         <div class="form-card-block">
           <div class="form-block-title">
             <span>2. Gas &amp; Bloating</span>
-            <span class="subtle">${mv.gasSeverity !== null ? `Severity ${mv.gasSeverity}/10` : "Not rated"}</span>
+            <span class="subtle">${mv.gasLevel ? escapeHtml(mv.gasLevel) : "Not rated"}</span>
           </div>
-          <div class="scale-row">
-            ${[0,1,2,3,4,5,6,7,8,9,10].map(n => `
-              <button type="button" class="scale-pill ${mv.gasSeverity === n ? (n >= 5 ? "selected-alert" : "selected") : ""}"
-                onclick="setMvDailyField('gasSeverity', ${n})">${n}</button>
-            `).join("")}
+          <div class="chip-wrap" style="margin-bottom:8px;">
+            ${MV.gasLevels.map(gl => {
+              const isHigh = gl === "Painful" || gl === "Debilitating";
+              const selClass = mv.gasLevel === gl ? (isHigh ? "selected-alert" : "selected") : "";
+              return `
+                <button type="button" class="choice-chip ${selClass}"
+                  onclick="setMvDailyField('gasLevel', '${escapeHtml(gl)}')">${escapeHtml(gl)}</button>
+              `;
+            }).join("")}
           </div>
           <div class="field-label">Timing &amp; Audible Gurgling (Borborygmi)</div>
           <div class="chip-wrap">
@@ -3515,135 +3541,42 @@
           </div>
         </div>
 
-        <!-- SECTION 4: ACTIVITY, MECHANICAL LOAD & POST-ACTIVITY RECOVERY -->
+        <!-- 3. INTERVENTIONS & OSMOTICS / STOOL SOFTENERS -->
         <div class="form-card-block">
-          <div class="form-block-title"><span>3. Mechanical Load &amp; Recovery Compliance</span></div>
-          <div class="two-col-inputs">
-            <div>
-              <label class="field-label" style="margin-top:0;">Run Distance (mi)</label>
-              <input type="number" step="0.1" min="0" value="${escapeHtml(mv.runDistanceMi)}" placeholder="Auto via Strava or enter"
-                oninput="setMvDailyField('runDistanceMi', this.value, false)" />
-            </div>
-            <div>
-              <label class="field-label" style="margin-top:0;">Galloway Ratio Used</label>
-              <input type="text" value="${escapeHtml(mv.runRatioUsed)}" placeholder="e.g. ${escapeHtml(defaultRatio)}"
-                oninput="setMvDailyField('runRatioUsed', this.value, false)" />
-            </div>
-          </div>
-          <div class="two-col-inputs" style="margin-top:6px;">
-            <div>
-              <label class="field-label" style="margin-top:0;">Bike Commute (mins)</label>
-              <input type="number" min="0" step="5" value="${escapeHtml(mv.bikeCommuteMins)}" placeholder="0"
-                oninput="setMvDailyField('bikeCommuteMins', this.value, false)" />
-            </div>
-            <div>
-              <label class="field-label" style="margin-top:0;">Elevation Gain (ft)</label>
-              <input type="number" min="0" step="10" value="${escapeHtml(mv.runElevationFt)}" placeholder="Optional"
-                oninput="setMvDailyField('runElevationFt', this.value, false)" />
-            </div>
-          </div>
-
-          <div class="field-label">Running Surface &amp; Desk Sitting</div>
+          <div class="form-block-title"><span>3. Interventions &amp; Stool Softeners</span></div>
+          <div class="field-label" style="margin-top:0;">Soaks, Comfort &amp; Topicals</div>
           <div class="chip-wrap">
-            ${MV.surfaces.map(sf => `
-              <button type="button" class="choice-chip ${mv.runSurface === sf ? "selected" : ""}"
-                onclick="setMvDailyField('runSurface', '${mv.runSurface === sf ? "" : escapeHtml(sf)}')">${escapeHtml(sf)}</button>
-            `).join("")}
-            <button type="button" class="choice-chip ${mv.prolongedSitting ? "selected-alert" : ""}"
-              onclick="setMvDailyField('prolongedSitting', ${!mv.prolongedSitting})">${mv.prolongedSitting ? "&#9888; " : ""}Uninterrupted desk sitting (&gt;1 hr)</button>
-          </div>
-
-          <div class="field-label" style="margin-top:11px;">Post-Activity Recovery Compliance</div>
-          <div class="chip-wrap">
-            ${MV.recoveryChecks.map(rc => `
-              <button type="button" class="choice-chip ${mv.recovery[rc.id] ? "selected-sage" : ""}"
-                onclick="toggleMvRecovery('${rc.id}')">${mv.recovery[rc.id] ? "&#10003; " : ""}${escapeHtml(rc.label)}</button>
-            `).join("")}
-          </div>
-        </div>
-
-        <!-- SECTION 5: DIET, HYDRATION & MEDICATIONS -->
-        <div class="form-card-block">
-          <div class="form-block-title"><span>4. Diet, Hydration &amp; Medications</span></div>
-          <div class="two-col-inputs">
-            <div>
-              <label class="field-label" style="margin-top:0;">Fluid Intake (oz)</label>
-              <input type="number" min="0" step="4" value="${escapeHtml(mv.fluidOz)}" placeholder="e.g. 80"
-                oninput="setMvDailyField('fluidOz', this.value, false)" />
-            </div>
-            <div style="display:flex;align-items:flex-end;">
-              <button type="button" class="choice-chip ${mv.electrolytes ? "selected-sage" : ""}" style="width:100%;justify-content:center;height:38px;"
-                onclick="setMvDailyField('electrolytes', ${!mv.electrolytes})">${mv.electrolytes ? "&#10003; " : "+ "}Electrolytes</button>
-            </div>
-          </div>
-
-          <div class="field-label">Evening Meal Cutoff (${mealCutoffFlag})</div>
-          <div class="two-col-inputs">
-            <div>
-              <span class="subtle">Last Meal Time</span>
-              <input type="time" value="${escapeHtml(mv.lastMealTime)}" onchange="setMvDailyField('lastMealTime', this.value)" />
-            </div>
-            <div>
-              <span class="subtle">Bedtime</span>
-              <input type="time" value="${escapeHtml(mv.bedTime)}" onchange="setMvDailyField('bedTime', this.value)" />
-            </div>
-          </div>
-
-          <div class="field-label">Fiber &amp; Food Triggers</div>
-          <div class="chip-wrap">
-            ${MV.foodTags.map(ft => `
-              <button type="button" class="choice-chip ${mv.foodTags.includes(ft) ? (ft.startsWith("Soothing") ? "selected-sage" : "selected") : ""}"
-                onclick="toggleMvArrayItem('foodTags', '${escapeHtml(ft)}')">${escapeHtml(ft)}</button>
+            ${MV.interventions.map(iv => `
+              <button type="button" class="choice-chip ${mv.interventions.includes(iv) ? "selected-sage" : ""}"
+                onclick="toggleMvArrayItem('interventions', '${escapeHtml(iv)}')">
+                ${mv.interventions.includes(iv) ? "&#10003; " : ""}${escapeHtml(iv)}
+              </button>
             `).join("")}
           </div>
 
-          <div class="field-label">Osmotics / Stool Softeners &amp; Dosage</div>
-          <div class="chip-wrap" style="margin-bottom:6px;">
+          <div style="margin-top:8px;">
+            <input type="text" value="${escapeHtml(mv.medicationList || "")}"
+              placeholder="${hasMedSelected ? "List medication(s) & dose taken..." : "Medication (list medication & dose if taken)"}"
+              oninput="setMvDailyField('medicationList', this.value, false)" />
+          </div>
+
+          <div class="field-label" style="margin-top:12px;">Osmotics / Stool Softeners</div>
+          <div class="chip-wrap" style="margin-bottom:8px;">
             ${MV.medSofteners.map(ms => `
               <button type="button" class="choice-chip ${mv.softeners.includes(ms) ? "selected" : ""}"
-                onclick="toggleMvArrayItem('softeners', '${escapeHtml(ms)}')">${escapeHtml(ms)}</button>
+                onclick="toggleMvArrayItem('softeners', '${escapeHtml(ms)}')">
+                ${mv.softeners.includes(ms) ? "&#10003; " : ""}${escapeHtml(ms)}
+              </button>
             `).join("")}
           </div>
-          <input type="text" value="${escapeHtml(mv.softenerDose)}" placeholder="Dosage (e.g., MiraLAX 1/2 cap, Mag glycinate 200mg)"
+          <input type="text" value="${escapeHtml(mv.softenerDose || "")}"
+            placeholder="Dosage (e.g., MiraLAX 1/2 cap, Magnesium 200mg)"
             oninput="setMvDailyField('softenerDose', this.value, false)" />
-
-          <div class="field-label">Topicals Applied</div>
-          <div class="chip-wrap">
-            ${MV.medTopicals.map(mt => `
-              <button type="button" class="choice-chip ${mv.topicals.includes(mt) ? "selected" : ""}"
-                onclick="toggleMvArrayItem('topicals', '${escapeHtml(mt)}')">${escapeHtml(mt)}</button>
-            `).join("")}
-          </div>
-
-          <div class="field-label">NSAIDs / Pain Relievers (GI Irritant Flag)</div>
-          <div class="chip-wrap">
-            ${MV.medNsaids.map(mn => `
-              <button type="button" class="choice-chip ${mv.nsaids.includes(mn) ? (mn.includes("non-NSAID") ? "selected" : "selected-alert") : ""}"
-                onclick="toggleMvArrayItem('nsaids', '${escapeHtml(mn)}')">${escapeHtml(mn)}</button>
-            `).join("")}
-          </div>
         </div>
 
-        <!-- SECTION 6: NERVOUS SYSTEM & CONTEXT -->
-        <div class="form-card-block">
-          <div class="form-block-title">
-            <span>5. Nervous System &amp; Context</span>
-            <span class="subtle">${mv.stressLevel ? `Stress ${mv.stressLevel}/5` : "Stress 1–5"}</span>
-          </div>
-          <div class="scale-row" style="margin-bottom:8px;">
-            ${[
-              {n:1, l:"1 Calm"},
-              {n:2, l:"2 Low"},
-              {n:3, l:"3 Mod"},
-              {n:4, l:"4 High"},
-              {n:5, l:"5 Max"}
-            ].map(s => `
-              <button type="button" class="scale-pill ${mv.stressLevel === s.n ? (s.n >= 4 ? "selected-alert" : "selected") : ""}"
-                onclick="setMvDailyField('stressLevel', ${s.n})">${s.l}</button>
-            `).join("")}
-          </div>
-
-          <div class="field-label">Routine Disruptors</div>
+        <!-- 4. ROUTINE DISRUPTORS -->
+        <div class="form-card-block" style="margin-bottom:4px;">
+          <div class="form-block-title"><span>4. Routine Disruptors</span></div>
           <div class="chip-wrap">
             ${MV.disruptors.map(d => `
               <button type="button" class="choice-chip ${mv.disruptors.includes(d) ? "selected" : ""}"
@@ -3679,7 +3612,7 @@
       if (val) selectDateISO(val);
     }
 
-    // Strava Connection & Matching (auto-populates mechanical load distance/cycling in mvDaily!)
+    // Strava Connection & Matching
     function isStravaConnected() {
       return !!(state.strava && state.strava.clientId && state.strava.clientSecret && state.strava.refreshToken);
     }
@@ -3687,18 +3620,9 @@
     function updateHeaderStravaBtn() {
       const dot = document.getElementById("stravaDot");
       const lbl = document.getElementById("headerSyncLabel");
-      if (isStravaConnected()) {
-        dot.style.display = "inline-block";
-        lbl.textContent = "Sync";
-      } else {
-        dot.style.display = "none";
-        lbl.textContent = "Strava";
-      }
-    }
-
-    function onHeaderStravaTap() {
-      if (!isStravaConnected()) openSettingsModal();
-      else syncStravaActivities(false);
+      if (!dot || !lbl) return;
+      dot.style.display = isStravaConnected() ? "inline-block" : "none";
+      lbl.textContent = "Strava";
     }
 
     function saveStravaCreds() {
@@ -3819,11 +3743,6 @@
       const log = ensureDayLog(iso);
       let newlyMatched = 0;
 
-      // Auto-populate Mechanical Load fields from Strava GPS runs & bike rides
-      let totalRunMiles = 0;
-      let totalRunElevFt = 0;
-      let totalBikeMins = 0;
-
       const markDone = (task, act) => {
         if (!isTaskCompletedOnDate(iso, task)) newlyMatched++;
         log.completedTasks[task._id] = true;
@@ -3846,10 +3765,6 @@
         const mins = (act.elapsed_time || act.moving_time || 0) / 60;
 
         if (["run", "trailrun", "virtualrun"].includes(sport)) {
-          totalRunMiles += (act.distance || 0) / 1609.344;
-          totalRunElevFt += (act.total_elevation_gain || 0) * 3.28084;
-          if (sport === "trailrun" && !log.mvDaily.runSurface) log.mvDaily.runSurface = "Trail / dirt";
-
           const uncheckedRun = runTasks.find(rt => !log.completedTasks[rt._id]);
           if (uncheckedRun) markDone(uncheckedRun, act);
           else if (runTasks.length) markDone(runTasks[runTasks.length - 1], act);
@@ -3859,7 +3774,6 @@
         }
 
         if (["ride", "virtualride", "ebikeride", "gravelride", "mountainbikeride"].includes(sport)) {
-          totalBikeMins += Math.round((act.moving_time || act.elapsed_time || 0) / 60);
           if (recoveryTasks.length) markDone(recoveryTasks[0], act);
           return;
         }
@@ -3900,16 +3814,6 @@
         }
       });
 
-      if (totalRunMiles > 0 && !log.mvDaily.runDistanceMi) {
-        log.mvDaily.runDistanceMi = totalRunMiles.toFixed(2);
-      }
-      if (totalRunElevFt > 5 && !log.mvDaily.runElevationFt) {
-        log.mvDaily.runElevationFt = String(Math.round(totalRunElevFt));
-      }
-      if (totalBikeMins > 0 && !log.mvDaily.bikeCommuteMins) {
-        log.mvDaily.bikeCommuteMins = String(totalBikeMins);
-      }
-
       return newlyMatched;
     }
 
@@ -3920,7 +3824,7 @@
       }
 
       const lbl = document.getElementById("headerSyncLabel");
-      if (lbl) lbl.textContent = "...";
+      if (lbl) lbl.textContent = "Syncing...";
 
       try {
         const token = await getValidStravaAccessToken();
@@ -4028,14 +3932,14 @@
       const wk = ctx.weekObj;
       const ratioColon = formatRatioColon(wk ? wk.ratio_run_walk : "3/1");
 
-      let summaryLine = "";
-      if (ctx.status === "pre_plan") summaryLine = `Week 1 starts Dec 28 · Run:Walk 3:1`;
-      else if (ctx.status === "post_plan") summaryLine = `2027 Hood to Coast Complete`;
-      else {
-        const cutTag = wk && wk.is_cutback ? " · Cutback Week" : "";
-        summaryLine = `Week ${ctx.effectiveWeek} of 35 · Run:Walk ${ratioColon}${cutTag}`;
+      // Header subline: clean ratio badge (no "Week 1 starts Dec 28" and no "Run:Walk" prefix)
+      let summaryHtml = `<span class="meta-tag ratio-tag">${escapeHtml(ratioColon)}</span>`;
+      if (ctx.status === "in_plan") {
+        summaryHtml += `<span>Week ${ctx.effectiveWeek} of 35${wk && wk.is_cutback ? " · Cutback" : ""}</span>`;
+      } else if (ctx.status === "post_plan") {
+        summaryHtml = `<span>2027 Hood to Coast Complete</span>`;
       }
-      document.getElementById("weekSummaryLine").textContent = summaryLine;
+      document.getElementById("weekSummaryLine").innerHTML = summaryHtml;
 
       // 7-Day Horizontal Week Strip
       const monDate = getMondayOfWeek(currentDateISO);
@@ -4067,7 +3971,7 @@
       }
       document.getElementById("weekDaysStrip").innerHTML = stripHtml;
 
-      // Week-specific notice
+      // Week-specific notice (PT Gates / Cutbacks / Week Notes)
       const noticeEl = document.getElementById("weekNoticeWrapper");
       if (wk && ctx.status === "in_plan" && wk.notes && wk.notes.length) {
         const hasGate = wk.notes.some(n => n.toUpperCase().startsWith("GATE:"));
@@ -4096,7 +4000,7 @@
       }).join("");
       document.getElementById("anchorsProgressLabel").textContent = `${anchorsCheckedCount}/${DAILY_ANCHORS.length}`;
 
-      // 2. Unified Exercises & Workouts List
+      // 2. Unified Exercises & Workouts List (no item descriptions on Today cards; distance + clean ratio pills)
       let reqTotal = 0;
       let reqDone = 0;
       let tasksHtml = dayTasks.length ? `<div class="task-group-card">` : "";
@@ -4149,8 +4053,13 @@
             : `<button class="text-link-btn" onclick="batchSetPtExercises('${currentDateISO}', '${t._id}', '${ptProg.groupKey}', true)">Check all ${ptProg.total}</button>`;
 
           const thresholdHint = ptProg.threshold < ptProg.total
-            ? `Complete any ${ptProg.threshold} of ${ptProg.total} to finish ${escapeHtml(t.Task)}`
-            : `Complete all ${ptProg.total} exercises to finish ${escapeHtml(t.Task)}`;
+            ? `Any ${ptProg.threshold} of ${ptProg.total} completes ${escapeHtml(t.Task)}`
+            : `All ${ptProg.total} completes ${escapeHtml(t.Task)}`;
+
+          const ptTags = [
+            `<span class="meta-tag">${escapeHtml(ptProg.grp.title)}</span>`,
+            stravaMeta ? `<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>` : ""
+          ].filter(Boolean).join("");
 
           tasksHtml += `
             <div class="task-row-item ${isDone ? "done" : ""}">
@@ -4163,11 +4072,7 @@
                       ${escapeHtml(progressPillText)} ${isOpen ? "&#9652;" : "&#9662;"}
                     </button>
                   </div>
-                  <div class="task-meta-line">
-                    <span class="meta-tag">${escapeHtml(ptProg.grp.title)}</span>
-                    ${stravaMeta ? `<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>` : ""}
-                    ${t.Notes ? `<span>${escapeHtml(t.Notes)}</span>` : ""}
-                  </div>
+                  ${ptTags ? `<div class="task-meta-line">${ptTags}</div>` : ""}
                 </div>
               </div>
               <div class="pt-sublist-drawer ${isOpen ? "open" : ""}">
@@ -4180,6 +4085,12 @@
             </div>
           `;
         } else {
+          const badgesArr = [];
+          if (t.distanceBadge) badgesArr.push(`<span class="meta-tag distance-tag">${escapeHtml(t.distanceBadge)}</span>`);
+          if (t.ratioBadge) badgesArr.push(`<span class="meta-tag ratio-tag">${escapeHtml(t.ratioBadge)}</span>`);
+          if (!isReq) badgesArr.push(`<span class="meta-tag optional-tag">Optional</span>`);
+          if (stravaMeta) badgesArr.push(`<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>`);
+
           tasksHtml += `
             <div class="task-row-item ${isDone ? "done" : ""}">
               <div class="task-main-tap" onclick="toggleTask('${currentDateISO}', '${t._id}')">
@@ -4188,12 +4099,7 @@
                   <div class="task-header-line">
                     <p class="task-name">${escapeHtml(t.Task)}</p>
                   </div>
-                  <div class="task-meta-line">
-                    ${t.ratioBadge ? `<span class="meta-tag ratio-tag">${escapeHtml(t.ratioBadge)}</span>` : ""}
-                    ${!isReq ? `<span class="meta-tag optional-tag">Optional</span>` : ""}
-                    ${stravaMeta ? `<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>` : ""}
-                    ${t.Notes ? `<span>${escapeHtml(t.Notes)}</span>` : ""}
-                  </div>
+                  ${badgesArr.length ? `<div class="task-meta-line">${badgesArr.join("")}</div>` : ""}
                 </div>
               </div>
             </div>
@@ -4220,7 +4126,7 @@
           gapEl.textContent = `Last BM: ${hrsRound}h ago · Tap entries below to edit`;
         }
       } else {
-        gapEl.textContent = "Timestamped GI, pelvic & 48h trigger log";
+        gapEl.textContent = "Timestamped GI, pelvic & interventions";
       }
 
       // Render today's timestamped BM & Flare events
@@ -4283,23 +4189,18 @@
       // Render Daily Signals summary badges
       const mv = dayLog.mvDaily;
       const pills = [];
-      if (mv.stressLevel) pills.push(`<span class="meta-tag ${mv.stressLevel >= 4 ? "warn-tag" : ""}">Stress ${mv.stressLevel}/5</span>`);
-      if (mv.gasSeverity !== null && mv.gasSeverity > 0) pills.push(`<span class="meta-tag ${mv.gasSeverity >= 5 ? "warn-tag" : ""}">Gas ${mv.gasSeverity}/10${mv.borborygmi ? " + gurgling" : ""}</span>`);
-      if (mv.pelvicClenching === true) pills.push(`<span class="meta-tag alert-tag">Pelvic clenching</span>`);
-      if (mv.pelvicClenching === false) pills.push(`<span class="meta-tag synced-tag">Pelvic relaxed</span>`);
-      if (mv.mskTension.length) pills.push(`<span class="meta-tag">${mv.mskTension.length} MSK tension</span>`);
-      if (mv.prolongedSitting) pills.push(`<span class="meta-tag warn-tag">&gt;1h desk sit</span>`);
-      if (mv.bikeCommuteMins) pills.push(`<span class="meta-tag">Bike ${escapeHtml(mv.bikeCommuteMins)}m</span>`);
-      const recDone = ["sitz", "heat", "supine"].filter(k => mv.recovery && mv.recovery[k]);
-      if (recDone.length) pills.push(`<span class="meta-tag synced-tag">Recovery: ${recDone.join("+")}</span>`);
-      if (mv.fluidOz) pills.push(`<span class="meta-tag">${escapeHtml(mv.fluidOz)} oz${mv.electrolytes ? " + electrolytes" : ""}</span>`);
-      const mealGap = computeMealCutoffHours(mv.lastMealTime, mv.bedTime);
-      if (mealGap !== null) {
-        pills.push(`<span class="meta-tag ${mealGap < 3 ? "alert-tag" : "synced-tag"}">Meal-to-bed ${mealGap.toFixed(1)}h</span>`);
+      if (mv.gasLevel && mv.gasLevel !== "None") {
+        const gasWarn = mv.gasLevel === "Painful" || mv.gasLevel === "Debilitating";
+        pills.push(`<span class="meta-tag ${gasWarn ? "alert-tag" : "warn-tag"}">Gas: ${escapeHtml(mv.gasLevel)}${mv.borborygmi ? " + gurgling" : ""}</span>`);
+      } else if (mv.borborygmi) {
+        pills.push(`<span class="meta-tag warn-tag">Gurgling</span>`);
       }
+      if (mv.mskTension.length) pills.push(`<span class="meta-tag">${mv.mskTension.length} MSK tension</span>`);
+      if (mv.sleepDisruption.length) pills.push(`<span class="meta-tag alert-tag">${escapeHtml(mv.sleepDisruption.join(" · "))}</span>`);
+      if (mv.interventions.length) pills.push(`<span class="meta-tag synced-tag">${mv.interventions.length} intervention(s)</span>`);
+      if (mv.medicationList && mv.medicationList.trim()) pills.push(`<span class="meta-tag">Meds: ${escapeHtml(mv.medicationList.trim())}</span>`);
       if (mv.softeners.length) pills.push(`<span class="meta-tag">${escapeHtml(mv.softeners.join("+"))}</span>`);
-      if (mv.topicals.length) pills.push(`<span class="meta-tag">${mv.topicals.length} topical(s)</span>`);
-      if (mv.nsaids.length) pills.push(`<span class="meta-tag alert-tag">${escapeHtml(mv.nsaids.join("+"))}</span>`);
+      if (mv.disruptors.length) pills.push(`<span class="meta-tag warn-tag">${escapeHtml(mv.disruptors.join(" · "))}</span>`);
 
       document.getElementById("mvDailySummaryChips").innerHTML = pills.length
         ? `<div class="task-meta-line" style="margin-top:4px;cursor:pointer;" onclick="openMvDailyModal()">${pills.join("")}</div>`
@@ -4484,7 +4385,7 @@
               <span class="subtle"> · ${escapeHtml(rangeShort)}</span>
             </div>
             <div style="display:flex;gap:5px;align-items:center;">
-              <span class="meta-tag ratio-tag">Run:Walk ${escapeHtml(ratioColon)}</span>
+              <span class="meta-tag ratio-tag">${escapeHtml(ratioColon)}</span>
               ${w.is_cutback ? `<span class="meta-tag synced-tag">Cutback</span>` : ""}
               ${hasGate ? `<span class="meta-tag">PT Gate</span>` : ""}
             </div>
@@ -4548,7 +4449,7 @@
     }
 
     // =========================================================================
-    // TAB 3: PT PLAN (with Load Role selector for 48h lookback tagging)
+    // TAB 3: PT PLAN
     // =========================================================================
     function renderPtPlanTab() {
       const readEl = document.getElementById("ptCuesReadView");
@@ -4579,7 +4480,7 @@
         readEl.style.display = "none";
         editEl.style.display = "block";
         btn.textContent = "Done";
-        let html = `<div class="subtle" style="margin-bottom:10px;">Set exercise thresholds, edit cues, or tag exercises as <strong>High-load</strong> (e.g. Hip Airplanes, Dipping Birds/RDLs) vs. <strong>Down-training</strong> (breathing, TA activation) for your 48-hour flare lookback.</div>`;
+        let html = `<div class="subtle" style="margin-bottom:10px;">Set exercise thresholds, edit cues, or tag exercises as <strong>High-load</strong> vs. <strong>Down-training</strong> for your 48-hour flare lookback.</div>`;
 
         ["daily_block", "pt_3x"].forEach(key => {
           const grp = state.ptCues[key];
@@ -4594,7 +4495,7 @@
 
           html += `
             <div class="section-eyebrow">${escapeHtml(grp.title)} (${escapeHtml(grp.taskLabel)})</div>
-            <div style="background:var(--canvas);padding:10px 12px;border-radius:12px;margin-bottom:8px;">
+            <div style="background:var(--canvas);padding:10px 12px;border-radius:14px;margin-bottom:8px;">
               <label class="field-label" style="margin-top:0;">Exercises needed to mark ${escapeHtml(grp.taskLabel)} complete</label>
               <select style="background:var(--white);" onchange="updatePtThreshold('${key}', this.value)">
                 ${thresholdOpts}
@@ -4605,13 +4506,13 @@
           grp.items.forEach((it, idx) => {
             const role = it.loadRole || "mod";
             html += `
-              <div style="background:var(--canvas);padding:10px;border-radius:12px;margin-bottom:8px;">
+              <div style="background:var(--canvas);padding:10px;border-radius:14px;margin-bottom:8px;">
                 <input type="text" value="${escapeHtml(it.name)}" style="margin-bottom:6px;font-weight:600;background:var(--white);"
                   oninput="updateCueItem('${key}', ${idx}, 'name', this.value)" />
                 <textarea rows="2" style="background:var(--white);margin-bottom:6px;"
                   oninput="updateCueItem('${key}', ${idx}, 'cue', this.value)">${escapeHtml(it.cue)}</textarea>
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <select style="background:var(--white);width:auto;flex:1;padding:6px 9px;font-size:0.78rem;"
+                  <select style="background:var(--white);width:auto;flex:1;padding:6px 12px;font-size:0.78rem;"
                     onchange="updateCueItem('${key}', ${idx}, 'loadRole', this.value)">
                     <option value="down" ${role === "down" ? "selected" : ""}>Down-training / Decompression</option>
                     <option value="mod" ${role === "mod" ? "selected" : ""}>Moderate / Neutral</option>
@@ -4692,11 +4593,20 @@
     }
 
     function summarizeSingleDayForLookback(iso) {
-      const l = state.logs[iso];
+      const l = state.logs[iso] ? ensureDayLog(iso) : null;
       const dayTasks = getTasksForDate(iso);
-      const completedNames = dayTasks.filter(t => isTaskCompletedOnDate(iso, t)).map(t => t.Task);
+      const completedWorkouts = dayTasks
+        .filter(t => isTaskCompletedOnDate(iso, t) && !t.Task.startsWith("Daily PT") && !t.Task.startsWith("Weekly PT"))
+        .map(t => [t.Task, t.distanceBadge, t.ratioBadge].filter(Boolean).join(" "));
 
-      // Separate checked PT exercises into High-Load vs Down-Training
+      // Also include synced Strava activities for complete objective load picture
+      const stravaActs = (state.strava.syncedActivitiesByDate && state.strava.syncedActivitiesByDate[iso]) || [];
+      stravaActs.forEach(a => {
+        const mi = a.distance > 100 ? (a.distance / 1609.344).toFixed(2) + " mi" : "";
+        const mins = Math.max(1, Math.round((a.moving_time || a.elapsed_time || 0) / 60)) + "m";
+        completedWorkouts.push(`Strava ${a.sport_type}: ${[mi, mins].filter(Boolean).join(" ")}`);
+      });
+
       const highLoadMoves = [];
       const downTrainMoves = [];
       if (l && l.ptExercises) {
@@ -4713,20 +4623,14 @@
       }
 
       const mv = (l && l.mvDaily) || defaultMvDaily();
-      const loadBits = [];
-      if (mv.runDistanceMi) loadBits.push(`Run ${mv.runDistanceMi} mi${mv.runRatioUsed ? " (" + mv.runRatioUsed + ")" : ""}${mv.runSurface ? " on " + mv.runSurface : ""}`);
-      if (mv.bikeCommuteMins) loadBits.push(`Bike ${mv.bikeCommuteMins}m`);
-      if (mv.prolongedSitting) loadBits.push(`>1h uninterrupted sitting`);
-      completedNames.forEach(cn => {
-        if (!cn.startsWith("Daily PT") && !cn.startsWith("Weekly PT")) loadBits.push(cn);
-      });
-
-      const rec = mv.recovery || {};
-      const recBits = [
-        `Sitz: ${rec.sitz ? "Yes" : "No"}`,
-        `Heat: ${rec.heat ? "Yes" : "No"}`,
-        `Decompression: ${rec.supine ? "Yes" : "No"}`
-      ];
+      const interventionsParts = [...(mv.interventions || [])];
+      if (mv.medicationList && mv.medicationList.trim()) {
+        interventionsParts.push(`Meds: ${mv.medicationList.trim()}`);
+      }
+      const softenersParts = [...(mv.softeners || [])];
+      if (mv.softenerDose && mv.softenerDose.trim()) {
+        softenersParts.push(`(${mv.softenerDose.trim()})`);
+      }
 
       const bms = (l && Array.isArray(l.mvEvents)) ? l.mvEvents.filter(e => e.type === "bm") : [];
       const bmSummary = bms.length
@@ -4735,15 +4639,15 @@
 
       return {
         iso,
-        loadText: loadBits.length ? loadBits.join(" · ") : "No run/bike/yoga logged",
+        workoutsText: completedWorkouts.length ? [...new Set(completedWorkouts)].join(" · ") : "No run/yoga/ride logged",
         highLoadMoves,
         downTrainMoves,
-        stressText: mv.stressLevel ? `${mv.stressLevel}/5` : "—",
-        clenchText: mv.pelvicClenching === true ? "Yes (gripping)" : (mv.pelvicClenching === false ? "No" : "—"),
+        gasText: mv.gasLevel ? `${mv.gasLevel}${mv.borborygmi ? " + gurgling" : ""}` : (mv.borborygmi ? "Gurgling" : "—"),
         mskText: mv.mskTension && mv.mskTension.length ? mv.mskTension.join(", ") : "None flagged",
-        recoveryText: recBits.join(" · "),
-        nsaids: mv.nsaids || [],
-        foodTags: mv.foodTags || [],
+        sleepText: mv.sleepDisruption && mv.sleepDisruption.length ? mv.sleepDisruption.join(", ") : "None",
+        interventionsText: interventionsParts.length ? interventionsParts.join(", ") : "None logged",
+        softenersText: softenersParts.length ? softenersParts.join(" ") : "None",
+        disruptorsText: mv.disruptors && mv.disruptors.length ? mv.disruptors.join(", ") : "",
         bmSummary
       };
     }
@@ -4760,9 +4664,6 @@
       const flareDaysSet = new Set(flaresInWindow.map(e => e.dateISO));
       const bleedDaysSet = new Set(flaresInWindow.filter(isBleedingEvent).map(e => e.dateISO));
 
-      // Calculate prior BM gap before each bleeding episode
-      // Definition: if >=2 BMs occurred prior to the bleed timestamp, measure the gap between those two preceding BMs
-      // AND also capture time elapsed from the most recent BM to the bleed event itself (whichever is clinically longer/relevant, we report the inter-BM gap & pre-bleed drought)
       const preBleedGapsHrs = [];
       flaresInWindow.filter(isBleedingEvent).forEach(bleedEv => {
         const priorBms = bmsAll.filter(b => b.epochMs <= bleedEv.epochMs);
@@ -4771,7 +4672,6 @@
           const bmPrev = priorBms[priorBms.length - 2];
           const gapBetweenLastTwo = (bmLast.epochMs - bmPrev.epochMs) / 3600000;
           const droughtBeforeBleed = (bleedEv.epochMs - bmLast.epochMs) / 3600000;
-          // Use the larger motility gap leading into the bleed (e.g., if they went 52h between BMs and bled during that BM, gapBetweenLastTwo is 52h!)
           preBleedGapsHrs.push(Math.max(gapBetweenLastTwo, droughtBeforeBleed));
         } else if (priorBms.length === 1) {
           preBleedGapsHrs.push((bleedEv.epochMs - priorBms[0].epochMs) / 3600000);
@@ -4782,7 +4682,6 @@
         ? (preBleedGapsHrs.reduce((a, b) => a + b, 0) / preBleedGapsHrs.length)
         : null;
 
-      // Build 48-hour lookback chains for each flare event (newest first)
       const lookbacks = [...flaresInWindow].reverse().map(fl => {
         const d0 = parseLocalISO(fl.dateISO);
         const dMinus1 = new Date(d0); dMinus1.setDate(d0.getDate() - 1);
@@ -4842,7 +4741,7 @@
 
       const listEl = document.getElementById("flareLookbackList");
       if (!stats.lookbacks.length) {
-        listEl.innerHTML = `<div class="subtle" style="padding:8px 0;">No flare or bleeding events logged in the last ${stats.rangeDays} days. When you log a timestamped flare on Today, this view automatically pulls the preceding 48 hours of runs, bike/sitting load, high-load PT moves, stress, and sitz/heat/decompression compliance.</div>`;
+        listEl.innerHTML = `<div class="subtle" style="padding:8px 0;">No flare or bleeding events logged in the last ${stats.rangeDays} days. When you log a timestamped flare on Today, this view automatically pulls the preceding 48 hours of workouts, high-load vs. down-training PT, BMs, gas, and interventions.</div>`;
         return;
       }
 
@@ -4856,15 +4755,17 @@
           <div class="lookback-day-box">
             <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--teal);">
               <span>${escapeHtml(label)} (${escapeHtml(dSum.iso)})</span>
-              <span>Stress: ${escapeHtml(dSum.stressText)} · Clench: ${escapeHtml(dSum.clenchText)}</span>
+              <span>Gas: ${escapeHtml(dSum.gasText)}</span>
             </div>
-            <div style="margin-top:3px;"><strong>Load:</strong> ${escapeHtml(dSum.loadText)}</div>
+            <div style="margin-top:3px;"><strong>Activity:</strong> ${escapeHtml(dSum.workoutsText)}</div>
             ${dSum.highLoadMoves.length ? `<div style="color:var(--warn-ink);"><strong>High-load PT:</strong> ${escapeHtml(dSum.highLoadMoves.join(", "))}</div>` : ""}
             ${dSum.downTrainMoves.length ? `<div style="color:var(--teal);"><strong>Down-training:</strong> ${escapeHtml(dSum.downTrainMoves.join(", "))}</div>` : ""}
-            <div><strong>Recovery:</strong> ${escapeHtml(dSum.recoveryText)}</div>
+            <div><strong>Interventions:</strong> ${escapeHtml(dSum.interventionsText)}</div>
+            ${dSum.softenersText !== "None" ? `<div><strong>Softeners:</strong> ${escapeHtml(dSum.softenersText)}</div>` : ""}
             <div><strong>BMs:</strong> ${escapeHtml(dSum.bmSummary)}</div>
             ${dSum.mskText !== "None flagged" ? `<div><strong>MSK:</strong> ${escapeHtml(dSum.mskText)}</div>` : ""}
-            ${dSum.nsaids.length ? `<div style="color:var(--alert-ink);"><strong>Meds/NSAIDs:</strong> ${escapeHtml(dSum.nsaids.join(", "))}</div>` : ""}
+            ${dSum.sleepText !== "None" ? `<div style="color:var(--alert-ink);"><strong>Sleep:</strong> ${escapeHtml(dSum.sleepText)}</div>` : ""}
+            ${dSum.disruptorsText ? `<div><strong>Disruptors:</strong> ${escapeHtml(dSum.disruptorsText)}</div>` : ""}
           </div>
         `;
 
@@ -5035,13 +4936,14 @@
             ["-24h Prior", item.dayMinus1],
             ["-48h Prior", item.dayMinus2]
           ].forEach(([lbl, d]) => {
-            lines.push(`  [${lbl} - ${d.iso}] Load: ${d.loadText}`);
+            lines.push(`  [${lbl} - ${d.iso}] Activity: ${d.workoutsText} | Gas: ${d.gasText}`);
             if (d.highLoadMoves.length) lines.push(`    High-Load PT: ${d.highLoadMoves.join(", ")}`);
             if (d.downTrainMoves.length) lines.push(`    Down-Training PT: ${d.downTrainMoves.join(", ")}`);
-            lines.push(`    Recovery: ${d.recoveryText} | Stress: ${d.stressText} | Pelvic Clench: ${d.clenchText}`);
+            lines.push(`    Interventions: ${d.interventionsText} | Softeners: ${d.softenersText}`);
             lines.push(`    BMs: ${d.bmSummary}`);
             if (d.mskText !== "None flagged") lines.push(`    MSK Tension: ${d.mskText}`);
-            if (d.nsaids.length) lines.push(`    NSAIDs/Pain Meds: ${d.nsaids.join(", ")}`);
+            if (d.sleepText !== "None") lines.push(`    Sleep Disruption: ${d.sleepText}`);
+            if (d.disruptorsText) lines.push(`    Disruptors: ${d.disruptorsText}`);
           });
         });
       }
@@ -5053,9 +4955,9 @@
     function exportClinicalEventsCSV() {
       const rows = [[
         "Date", "Timestamp", "Event Type", "Flare Severity (0-10)", "Blood Presence", "Blood Color", "Clots", "External/Prolapse",
-        "Bristol (1-7)", "Straining (0-5)", "Incomplete Evac", "Toilet Mins", "Footstool", "Bidet",
-        "Daily Stress (1-5)", "Gas Severity (0-10)", "Pelvic Clenching", "MSK Tension", "Run Mi", "Bike Mins", "Desk Sit >1h",
-        "Sitz Bath", "Tailbone Heat", "Supine Decomp", "Fluid Oz", "Softeners & Dose", "Topicals", "NSAIDs", "Event Note"
+        "Bristol (1-7)", "Straining (0-5)", "Incomplete Evac", "Total Time (Mins)", "Footstool", "Bidet",
+        "Gas / Bloating", "Gas Timing", "Borborygmi", "MSK Tension", "Sleep Disruption",
+        "Interventions", "Medication Listed", "Osmotics / Softeners", "Routine Disruptors", "Note"
       ]];
 
       Object.keys(state.logs).sort().forEach(iso => {
@@ -5079,20 +4981,15 @@
             ev.type === "bm" ? ev.toiletMins : "",
             ev.type === "bm" ? (ev.footstool ? "Y" : "N") : "",
             ev.type === "bm" ? (ev.bidet ? "Y" : "N") : "",
-            mv.stressLevel ?? "",
-            mv.gasSeverity ?? "",
-            mv.pelvicClenching === true ? "Y" : (mv.pelvicClenching === false ? "N" : ""),
+            mv.gasLevel || "",
+            (mv.gasTiming || []).join("; "),
+            mv.borborygmi ? "Y" : "N",
             (mv.mskTension || []).join("; "),
-            mv.runDistanceMi || "",
-            mv.bikeCommuteMins || "",
-            mv.prolongedSitting ? "Y" : "N",
-            mv.recovery.sitz ? "Y" : "N",
-            mv.recovery.heat ? "Y" : "N",
-            mv.recovery.supine ? "Y" : "N",
-            mv.fluidOz || "",
+            (mv.sleepDisruption || []).join("; "),
+            (mv.interventions || []).join("; "),
+            mv.medicationList || "",
             [...(mv.softeners || []), mv.softenerDose || ""].filter(Boolean).join(" "),
-            (mv.topicals || []).join("; "),
-            (mv.nsaids || []).join("; "),
+            (mv.disruptors || []).join("; "),
             ev.note || l.notes || ""
           ]);
         });
@@ -5104,7 +5001,7 @@
     }
 
     function exportDailyLogCSV() {
-      const rows = [["Date", "Day", "Week", "Task", "Completed", "Exercises Logged", "BMs Logged", "Flares Logged", "Notes"]];
+      const rows = [["Date", "Day", "Week", "Task", "Distance", "Ratio", "Completed", "Exercises Logged", "BMs Logged", "Flares Logged", "Notes"]];
       const dates = Object.keys(state.logs).sort();
 
       dates.forEach(iso => {
@@ -5127,7 +5024,7 @@
           }
           const stravaMeta = l.taskMeta && l.taskMeta[t._id] ? l.taskMeta[t._id] : "";
           const fullNote = [stravaMeta, l.notes || ""].filter(Boolean).join(" | ");
-          rows.push([iso, dayShort, wkNum, t.Task, done ? "TRUE" : "FALSE", exDetail, bmCount, flCount, fullNote]);
+          rows.push([iso, dayShort, wkNum, t.Task, t.distanceBadge || "", t.ratioBadge || "", done ? "TRUE" : "FALSE", exDetail, bmCount, flCount, fullNote]);
         });
       });
 
