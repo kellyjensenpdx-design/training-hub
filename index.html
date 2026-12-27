@@ -40,7 +40,7 @@
       --shadow-sm: 0 2px 10px rgba(25, 48, 70, 0.04);
       --shadow-md: 0 8px 28px rgba(25, 48, 70, 0.12);
 
-      --safe-top: env(safe-area-inset-top, 14px);
+      --safe-top: max(env(safe-area-inset-top, 0px), 56px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
 
@@ -55,7 +55,7 @@
       background: var(--canvas);
       color: var(--navy);
       line-height: 1.45;
-      padding-top: calc(var(--safe-top) + 10px);
+      padding-top: calc(var(--safe-top) + 32px);
       padding-bottom: calc(var(--safe-bottom) + 88px);
       overscroll-behavior-y: none;
       -webkit-font-smoothing: antialiased;
@@ -1138,7 +1138,7 @@
       box-shadow: var(--shadow-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      scroll-margin-top: calc(var(--safe-top) + 16px);
+      scroll-margin-top: calc(var(--safe-top) + 32px);
     }
 
     .week-card.current-week {
@@ -1353,7 +1353,7 @@
       <div class="surface-card">
         <div class="surface-header">
           <h2 class="surface-title">Daily Grounding</h2>
-          <span class="subtle" id="anchorsProgressLabel">0/4</span>
+          <span class="subtle" id="anchorsProgressLabel">0/2</span>
         </div>
         <div class="anchors-grid" id="anchorsContainer"></div>
       </div>
@@ -1462,7 +1462,7 @@
         <div class="surface-card">
           <div class="surface-header" style="margin-bottom:8px;">
             <div>
-              <h2 class="surface-title">48-Hour Flare Lookbacks</h2>
+              <h2 class="surface-title">48-Hour Report</h2>
               <div class="subtle">Auto-pulls 2 days of workouts, PT &amp; interventions before each flare</div>
             </div>
           </div>
@@ -2632,8 +2632,6 @@
 
     const DAILY_ANCHORS = [
       { id: "water", label: "Water on waking" },
-      { id: "meals", label: "Steady wake & meals" },
-      { id: "breaths", label: "Post-meal belly breaths" },
       { id: "walk", label: "Post-dinner walk" }
     ];
 
@@ -3044,6 +3042,24 @@
         })
         .filter(t => t.Day === dayShort);
 
+      // Start "20 min morning flow" on Sun Dec 27, 2026 (suppress prior to Dec 27; inject on Dec 27)
+      if (iso < "2026-12-27") {
+        baseTasks = baseTasks.filter(t => t.Category !== "Flow");
+      } else if (iso === "2026-12-27" && !baseTasks.some(t => t.Category === "Flow")) {
+        const flowStarter = {
+          Day: "Sun",
+          "Time of Day": "Morning",
+          Task: "20 min morning flow",
+          Category: "Flow",
+          Required: "Yes",
+          Notes: "",
+          _id: "Sun_flow_20261227"
+        };
+        const ptIdx = baseTasks.findIndex(t => t.Category === "Daily Block");
+        if (ptIdx >= 0) baseTasks.splice(ptIdx + 1, 0, flowStarter);
+        else baseTasks.unshift(flowStarter);
+      }
+
       // Pre-plan or Post-plan fallback
       if (!wk || ctx.status !== "in_plan") {
         const fallback = [];
@@ -3114,7 +3130,6 @@
 
         if (dayShort === "Thu" && t.Category === "Flow" && wk.week >= 10 && wk.week <= 26) {
           t.Task = "20 min morning flow (or 15–20 min easy jog)";
-          t.ratioBadge = ratioColon;
           result.push(t);
           return;
         }
@@ -4033,14 +4048,11 @@
 
           const subItemsHtml = ptProg.items.map(it => {
             const subDone = !!ptProg.checkedMap[it.id];
-            const roleBadge = it.loadRole === "down"
-              ? `<span class="load-role-pill down">Down-train</span>`
-              : (it.loadRole === "high" ? `<span class="load-role-pill high">High-load</span>` : "");
             return `
               <div class="pt-subitem ${subDone ? "checked" : ""}" onclick="togglePtExercise('${currentDateISO}', '${t._id}', '${ptProg.groupKey}', '${it.id}')">
                 <div class="sub-check">${subDone ? "&#10003;" : ""}</div>
                 <div class="sub-body">
-                  <div class="sub-title"><span>${escapeHtml(it.name)}</span>${roleBadge}</div>
+                  <div class="sub-title"><span>${escapeHtml(it.name)}</span></div>
                   <div class="sub-cue">${escapeHtml(it.cue)}</div>
                 </div>
               </div>
@@ -4056,10 +4068,9 @@
             ? `Any ${ptProg.threshold} of ${ptProg.total} completes ${escapeHtml(t.Task)}`
             : `All ${ptProg.total} completes ${escapeHtml(t.Task)}`;
 
-          const ptTags = [
-            `<span class="meta-tag">${escapeHtml(ptProg.grp.title)}</span>`,
-            stravaMeta ? `<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>` : ""
-          ].filter(Boolean).join("");
+          const ptTags = stravaMeta
+            ? `<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>`
+            : "";
 
           tasksHtml += `
             <div class="task-row-item ${isDone ? "done" : ""}">
@@ -4086,9 +4097,10 @@
           `;
         } else {
           const badgesArr = [];
-          if (t.distanceBadge) badgesArr.push(`<span class="meta-tag distance-tag">${escapeHtml(t.distanceBadge)}</span>`);
-          if (t.ratioBadge) badgesArr.push(`<span class="meta-tag ratio-tag">${escapeHtml(t.ratioBadge)}</span>`);
-          if (!isReq) badgesArr.push(`<span class="meta-tag optional-tag">Optional</span>`);
+          if (t.Category === "Run") {
+            if (t.distanceBadge) badgesArr.push(`<span class="meta-tag distance-tag">${escapeHtml(t.distanceBadge)}</span>`);
+            if (t.ratioBadge) badgesArr.push(`<span class="meta-tag ratio-tag">${escapeHtml(t.ratioBadge)}</span>`);
+          }
           if (stravaMeta) badgesArr.push(`<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>`);
 
           tasksHtml += `
@@ -4915,7 +4927,7 @@
         `LAST 90 DAYS: ${s90.flareDaysCount} flare day(s) | ${s90.bleedDaysCount} bleeding day(s) | Avg pre-bleed BM gap: ${s90.avgPreBleedGapHrs !== null ? s90.avgPreBleedGapHrs.toFixed(1) + " hrs" : "N/A"}`,
         "================================================================",
         "",
-        `48-HOUR CAUSE-AND-EFFECT LOOKBACKS (LAST ${visitRangeDays} DAYS):`
+        `48-HOUR REPORT (LAST ${visitRangeDays} DAYS):`
       ];
 
       const activeStats = visitRangeDays === 30 ? s30 : s90;
