@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2027 Hub" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>2027 Training &amp; PT Hub</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%2338bdf8' stroke-width='12' stroke-dasharray='260 100' stroke-linecap='round'/%3E%3Cpath d='M65 93l17 17 35-38' fill='none' stroke='%2334d399' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-elev: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.15);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --safe-top: env(safe-area-inset-top, 16px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-top: calc(var(--safe-top) + 8px);
+      padding-bottom: calc(var(--safe-bottom) + 84px);
+      overscroll-behavior-y: none;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .phase-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Date Switcher */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .date-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .date-main {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .date-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .date-picker-input {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    /* Phase Banner */
+    .phase-banner {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .cutback-alert {
+      margin-top: 9px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--amber);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--card-elev);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Task Cards */
+    .time-group-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 12px 2px 6px;
+    }
+
+    .task-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 9px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .task-item.done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(30, 41, 59, 0.72);
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .task-item.done .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-Daily-Block { background: var(--accent-soft); color: var(--accent); }
+    .cat-Flow { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+    .cat-PT { background: var(--coral-soft); color: var(--coral); }
+    .cat-Run { background: var(--green-soft); color: var(--green); }
+    .cat-Yoga { background: var(--purple-soft); color: var(--purple); }
+    .cat-Recovery { background: var(--amber-soft); color: var(--amber); }
+
+    .opt-badge {
+      font-size: 0.68rem;
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .task-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    .cue-toggle-btn {
+      margin-top: 8px;
+      background: var(--card-elev);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cue-drawer {
+      margin-top: 9px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .cue-drawer.open {
+      display: block;
+    }
+
+    .cue-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 0.81rem;
+    }
+
+    .cue-list li {
+      margin-bottom: 6px;
+    }
+
+    .cue-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .cue-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Anchor Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .anchor-chip {
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .anchor-chip.checked {
+      background: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Gut Comfort & Notes */
+    .gut-pills {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .gut-pill {
+      flex: 1;
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 10px;
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gut-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    textarea, input[type="text"], input[type="date"] {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Collapsible Contextual Tips */
+    details.tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    details.tip-card summary {
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.tip-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tip-list {
+      margin: 9px 0 0;
+      padding-left: 18px;
+      font-size: 0.81rem;
+      color: #cbd5e1;
+    }
+
+    .tip-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 9px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Phase Selector Cards */
+    .phase-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .phase-card.active-phase {
+      border-color: var(--accent);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.95));
+    }
+
+    /* Cue Editor Rows */
+    .edit-cue-row {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .edit-cue-row input {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Bottom Tab Bar */
+    nav.tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(var(--safe-bottom) + 6px);
+      z-index: 50;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    .tab-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 76px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1 class="app-title">2027 Training &amp; PT</h1>
+      <button class="phase-pill" id="headerPhaseBtn" onclick="switchTab('phases')">Phase: Dec</button>
+    </header>
+
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today" class="view-section active">
+      <div class="date-bar">
+        <button class="icon-btn" onclick="shiftDate(-1)" aria-label="Previous day">&larr;</button>
+        <div class="date-center">
+          <span class="date-main" id="dateMainLabel">Today</span>
+          <span class="date-sub" id="dateSubLabel"></span>
+          <div>
+            <input type="date" id="datePicker" class="date-picker-input" onchange="onPickDate(this.value)" />
+          </div>
+        </div>
+        <button class="icon-btn" onclick="goToday()">Today</button>
+        <button class="icon-btn" onclick="shiftDate(1)" aria-label="Next day">&rarr;</button>
+      </div>
+
+      <div class="phase-banner" id="todayPhaseBanner"></div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="dayProgressBar" style="width: 0%"></div>
+        </div>
+        <span class="subtle" id="dayProgressText">0/0 required</span>
+      </div>
+
+      <div id="contextualTipsContainer"></div>
+
+      <div id="tasksContainer"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daily Anchors</h2>
+          <span class="subtle">Tap to check off</span>
+        </div>
+        <div class="chip-row" id="anchorsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Notes &amp; Gut Comfort</h2>
+          <span class="subtle" id="saveStatusLabel">Saved on iPhone</span>
+        </div>
+        <div class="subtle">How did your gut feel today?</div>
+        <div class="gut-pills" id="gutPillsContainer"></div>
+        <textarea id="dailyNotesInput" rows="3" placeholder="Pre-run meal, energy, PT weight notes, or gut comfort..." oninput="saveDailyNote(this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 2: PT & RULES -->
+    <section id="tab-pt" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">PT Exercise Cues</h2>
+            <div class="subtle">Shown inline on Daily Block &amp; PT tasks</div>
+          </div>
+          <button class="btn btn-secondary btn-small" id="toggleEditCuesBtn" onclick="toggleCueEditor()">Edit Cues</button>
+        </div>
+        <div id="ptCuesReadView"></div>
+        <div id="ptCuesEditView" style="display:none;"></div>
+      </div>
+
+      <div id="rulesByGroupContainer"></div>
+    </section>
+
+    <!-- TAB 3: PHASES & WEEK -->
+    <section id="tab-phases" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Plan Start Date (Week 1)</h2>
+          <span class="subtle">For 4th-week cutbacks</span>
+        </div>
+        <input type="date" id="planStartInput" onchange="updatePlanStart(this.value)" />
+        <div class="subtle" style="margin-top:6px;">Every 4th week from this Monday flags Sunday's long run for a ~1/3 cutback.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2027 Training Phases</h2>
+          <span class="subtle">Tap a phase to activate</span>
+        </div>
+        <div id="phasesListContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Full Weekly Template (20 Sessions)</h2>
+        </div>
+        <div id="weeklyTemplateOverview"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOG & EXPORT -->
+    <section id="tab-history" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Export &amp; Backup</h2>
+        </div>
+        <div class="subtle">All check-offs, gut ratings, and PT cue edits live privately on your iPhone. Export a CSV anytime for Notion/Sheets or save a full backup file.</div>
+        <div class="btn-row">
+          <button class="btn" onclick="exportDailyLogCSV()">Export Daily_Log CSV</button>
+          <button class="btn btn-secondary" onclick="exportFullJSON()">Save JSON Backup</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            Restore JSON
+            <input type="file" accept=".json" style="display:none;" onchange="importFullJSON(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Logged Days History</h2>
+          <span class="subtle" id="historyCountLabel">0 days logged</span>
+        </div>
+        <div id="historyListContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="today" onclick="switchTab('today')">
+      <span class="tab-icon">&#9745;</span>
+      <span>Today</span>
+    </button>
+    <button class="tab-btn" data-tab="pt" onclick="switchTab('pt')">
+      <span class="tab-icon">&#9889;</span>
+      <span>PT &amp; Rules</span>
+    </button>
+    <button class="tab-btn" data-tab="phases" onclick="switchTab('phases')">
+      <span class="tab-icon">&#128197;</span>
+      <span>Phases</span>
+    </button>
+    <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+      <span class="tab-icon">&#128202;</span>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <script>
+    const SEED = {
+  "startDate": "2026-12-28",
+  "stravaNote": "Strava = GPS runs/rides only",
+  "weeklyTemplate": [
+    {
+      "Day": "Mon",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Mon",
+      "Time of Day": "Morning",
+      "Task": "20 min morning flow",
+      "Category": "Flow",
+      "Required": "Yes",
+      "Notes": "Start with Mon, Thu, Fri until automatic"
+    },
+    {
+      "Day": "Mon",
+      "Time of Day": "Midday / Evening",
+      "Task": "Evening vinyasa (75 min)",
+      "Category": "Yoga",
+      "Required": "Optional",
+      "Notes": "Optional bonus class"
+    },
+    {
+      "Day": "Tue",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Tue",
+      "Time of Day": "Morning",
+      "Task": "5 PT exercises",
+      "Category": "PT",
+      "Required": "Yes",
+      "Notes": "Do right after something that warms you up"
+    },
+    {
+      "Day": "Tue",
+      "Time of Day": "Midday / Evening",
+      "Task": "Easy run (2.5-3 mi)",
+      "Category": "Run",
+      "Required": "Yes",
+      "Notes": "Your 'fun' run"
+    },
+    {
+      "Day": "Wed",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Wed",
+      "Time of Day": "Midday / Evening",
+      "Task": "Evening vinyasa (75 min)",
+      "Category": "Yoga",
+      "Required": "Yes",
+      "Notes": "The one to protect"
+    },
+    {
+      "Day": "Thu",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Thu",
+      "Time of Day": "Morning",
+      "Task": "20 min morning flow",
+      "Category": "Flow",
+      "Required": "Yes",
+      "Notes": "Start with Mon, Thu, Fri until automatic"
+    },
+    {
+      "Day": "Thu",
+      "Time of Day": "Morning",
+      "Task": "5 PT exercises",
+      "Category": "PT",
+      "Required": "Yes",
+      "Notes": "Do right after something that warms you up"
+    },
+    {
+      "Day": "Thu",
+      "Time of Day": "Midday / Evening",
+      "Task": "Rest or easy ride",
+      "Category": "Recovery",
+      "Required": "Yes",
+      "Notes": "Lightest day"
+    },
+    {
+      "Day": "Fri",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Fri",
+      "Time of Day": "Morning",
+      "Task": "20 min morning flow",
+      "Category": "Flow",
+      "Required": "Yes",
+      "Notes": "Start with Mon, Thu, Fri until automatic"
+    },
+    {
+      "Day": "Fri",
+      "Time of Day": "Midday / Evening",
+      "Task": "Free for now / Run club 5k",
+      "Category": "Run",
+      "Required": "Optional",
+      "Notes": "Run club 5k joins here later (Jan-Feb)"
+    },
+    {
+      "Day": "Sat",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Sat",
+      "Time of Day": "Midday / Evening",
+      "Task": "Power yoga, 11am (60 min)",
+      "Category": "Yoga",
+      "Required": "Yes",
+      "Notes": ""
+    },
+    {
+      "Day": "Sat",
+      "Time of Day": "Midday / Evening",
+      "Task": "5 PT exercises",
+      "Category": "PT",
+      "Required": "Yes",
+      "Notes": "Do right after power yoga while warm"
+    },
+    {
+      "Day": "Sun",
+      "Time of Day": "Morning",
+      "Task": "Daily block (breathing + 2 daily PT exercises)",
+      "Category": "Daily Block",
+      "Required": "Yes",
+      "Notes": "5-10 min first thing every day"
+    },
+    {
+      "Day": "Sun",
+      "Time of Day": "Midday / Evening",
+      "Task": "Long run",
+      "Category": "Run",
+      "Required": "Yes",
+      "Notes": "Follow phase target; trim 1/3 every 4th week"
+    }
+  ],
+  "habitsRules": [
+    {
+      "Group": "Core Rule",
+      "Rule / Habit": "Daily block: breathing routine + 2 daily PT exercises (5-10 min). Do it first thing and keep it the same every day so it never gets skipped.",
+      "Frequency / Timing": "Daily, first thing",
+      "Applies On": "Mon-Sun"
+    },
+    {
+      "Group": "Core Rule",
+      "Rule / Habit": "5 PT exercises: Tue, Thu, and Sat each have them (none on Sunday long-run day). Put them right after something that warms you up.",
+      "Frequency / Timing": "3x/week",
+      "Applies On": "Tue, Thu, Sat"
+    },
+    {
+      "Group": "Core Rule",
+      "Rule / Habit": "Morning flow progression: Start at 3 mornings (Mon, Thu, Fri). Move to 5 mornings once those three feel automatic. Skip on class and long-run mornings.",
+      "Frequency / Timing": "3x/week -> 5x/week",
+      "Applies On": "Mon, Thu, Fri"
+    },
+    {
+      "Group": "Core Rule",
+      "Rule / Habit": "Lighter weeks: every fourth week, trim the long run by about a third.",
+      "Frequency / Timing": "Every 4th week",
+      "Applies On": "Sun"
+    },
+    {
+      "Group": "Race & PT Safety",
+      "Rule / Habit": "Race-specific details: 2025 legs ran ~5.8, 8.2, and 5.8 mi. Long-run targets cover that; adjust once 2027 legs are assigned.",
+      "Frequency / Timing": "When assigned",
+      "Applies On": "Phases"
+    },
+    {
+      "Group": "Race & PT Safety",
+      "Rule / Habit": "PT check-in: confirm with your PT that adding running days and increasing the long run is OK before ramping up.",
+      "Frequency / Timing": "Before ramp-up",
+      "Applies On": "Phases"
+    },
+    {
+      "Group": "Daily Anchor",
+      "Rule / Habit": "10-15 min easy walk after dinner on most days. On evening vinyasa nights, walk after class or earlier in the evening.",
+      "Frequency / Timing": "Most days",
+      "Applies On": "Mon-Sun"
+    },
+    {
+      "Group": "Daily Anchor",
+      "Rule / Habit": "A glass of water first thing in the morning, before the daily breathing and PT block.",
+      "Frequency / Timing": "Daily, waking",
+      "Applies On": "Mon-Sun"
+    },
+    {
+      "Group": "Daily Anchor",
+      "Rule / Habit": "Regular meal and wake times. Predictable rhythm supports gut comfort and makes the morning routine automatic.",
+      "Frequency / Timing": "Daily",
+      "Applies On": "Mon-Sun"
+    },
+    {
+      "Group": "Morning Flow Tip",
+      "Rule / Habit": "Do it before breakfast or at least 1.5-2 hours after eating.",
+      "Frequency / Timing": "Flow mornings",
+      "Applies On": "Mon, Thu, Fri"
+    },
+    {
+      "Group": "Morning Flow Tip",
+      "Rule / Habit": "Favor gentle twists, knees-to-chest, cat-cow, child's pose, and slow forward folds. Skip hard core work and inversions right after meals.",
+      "Frequency / Timing": "Flow mornings",
+      "Applies On": "Mon, Thu, Fri"
+    },
+    {
+      "Group": "Morning Flow Tip",
+      "Rule / Habit": "Add a couple of slow diaphragmatic ('belly') breaths after meals.",
+      "Frequency / Timing": "After meals",
+      "Applies On": "Mon-Sun"
+    },
+    {
+      "Group": "Run-Day Eating",
+      "Rule / Habit": "Keep the meal 2-3 hours before a run lower in fiber and fat (polenta, oats, or toast and banana). Save bean-heavy meals for after or non-run days.",
+      "Frequency / Timing": "2-3 hr pre-run",
+      "Applies On": "Tue, Sun (+ Fri)"
+    },
+    {
+      "Group": "Run-Day Eating",
+      "Rule / Habit": "Don't try new foods on long-run days.",
+      "Frequency / Timing": "Long-run days",
+      "Applies On": "Sun"
+    },
+    {
+      "Group": "Run-Day Eating",
+      "Rule / Habit": "If kombucha has been unsettling on run mornings, move it to after the run.",
+      "Frequency / Timing": "Run mornings",
+      "Applies On": "Tue, Sun (+ Fri)"
+    },
+    {
+      "Group": "Run-Day Eating",
+      "Rule / Habit": "Keep run-walk intervals easy and conversational. Hard efforts are more likely to upset the gut.",
+      "Frequency / Timing": "Easy/long runs",
+      "Applies On": "Tue, Sun (+ Fri)"
+    }
+  ],
+  "phases": [
+    {
+      "Phase": "Dec",
+      "Focus": "Make the template stick. Try the morning flow on 3 days.",
+      "Runs per Week": "2 (Tue easy, Sun long)",
+      "Long Run Target": "3 -> 4 mi",
+      "Active": true,
+      "Notes": "Current starting phase"
+    },
+    {
+      "Phase": "Jan-Feb",
+      "Focus": "Join the Friday 5k if you like the club. Move flow to 4-5 mornings.",
+      "Runs per Week": "2-3",
+      "Long Run Target": "4 -> 6 mi",
+      "Active": false,
+      "Notes": "Fixed from date-formatted range"
+    },
+    {
+      "Phase": "Mar-Apr",
+      "Focus": "Replace 1-2 morning flows with easy outdoor jogs. Run-walk ratios stay as you've been using them.",
+      "Runs per Week": "3",
+      "Long Run Target": "6 -> 8 mi",
+      "Active": false,
+      "Notes": ""
+    },
+    {
+      "Phase": "May-Jun",
+      "Focus": "Hood to Coast build: back-to-back runs on consecutive days, some hills, and one run in the evening or after dark.",
+      "Runs per Week": "3-4",
+      "Long Run Target": "8 -> 10 mi",
+      "Active": false,
+      "Notes": "Fixed from date-formatted range"
+    },
+    {
+      "Phase": "Jul",
+      "Focus": "Practice two runs in one day, in the same pattern as your relay legs.",
+      "Runs per Week": "3-4",
+      "Long Run Target": "Hold around 8-10 mi",
+      "Active": false,
+      "Notes": ""
+    },
+    {
+      "Phase": "Last 10 days",
+      "Focus": "Taper: cut volume and keep the routines.",
+      "Runs per Week": "2-3",
+      "Long Run Target": "Short and easy",
+      "Active": false,
+      "Notes": "Fixed from date-formatted range"
+    }
+  ],
+  "defaultPtCues": {
+    "daily_block": {
+      "title": "Daily Block (Mon–Sun, after water)",
+      "subtitle": "5–10 min first thing every morning",
+      "items": [
+        {
+          "name": "Diaphragmatic breathing",
+          "cue": "5+ min/day; hand on chest stays still, abdomen rises on inhale."
+        },
+        {
+          "name": "TA activation (hooklying)",
+          "cue": "1 set × 10 reps, 3-sec hold; draw abdominals up/in (no bulging)."
+        },
+        {
+          "name": "Sidelying extended-leg hip abduction",
+          "cue": "2 sets × 10 reps; back/heel to wall, top hip rolled forward, torso steady with bottom hip support."
+        },
+        {
+          "name": "Supine bicycles",
+          "cue": "2 sets × 10 reps (tap Edit Cues to verify); press hands into wall overhead, alternate legs while keeping spine neutral."
+        }
+      ]
+    },
+    "pt_3x": {
+      "title": "3x/Week PT (Tue, Thu, Sat)",
+      "subtitle": "Do right after something that warms you up (or after Sat power yoga)",
+      "items": [
+        {
+          "name": "Heel raise with ball squeeze",
+          "cue": "2–3 sets × 12–15 reps (tap Edit Cues to verify); ball held between ankles."
+        },
+        {
+          "name": "Hip airplane",
+          "cue": "2 sets × 6–8 reps/side (tap Edit Cues to verify); rotate from standing hip, keep knee aligned over middle toe."
+        },
+        {
+          "name": "Half-kneeling hip drill (kettlebell)",
+          "cue": "2 sets × 8–10 reps/side (tap Edit Cues to verify); 10–20 lb kettlebell."
+        },
+        {
+          "name": "Single-leg RDL",
+          "cue": "2 sets × 8–10 reps/side (tap Edit Cues to verify); hinge with control on standing leg, fingertip support (~4–6 reps/tempo as prescribed)."
+        },
+        {
+          "name": "Step-up to march",
+          "cue": "2 sets × 8–10 reps/side (tap Edit Cues to verify); press standing leg straight, drive opposite knee above hip."
+        }
+      ]
+    }
+  }
+};
+    const STORAGE_KEY = "training_pt_hub_2027_v1";
+
+    const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const FULL_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    const DAILY_ANCHORS = [
+      { id: "water", label: "Water on waking" },
+      { id: "meals", label: "Steady wake & meal times" },
+      { id: "breaths", label: "Belly breaths after meals" },
+      { id: "walk", label: "10–15 min post-dinner walk" }
+    ];
+
+    const GUT_LEVELS = [
+      { val: "5 - Great", short: "5 Great" },
+      { val: "4 - Settled", short: "4 Good" },
+      { val: "3 - Mild", short: "3 Mild" },
+      { val: "2 - Off", short: "2 Off" },
+      { val: "1 - Upset", short: "1 Upset" }
+    ];
+
+    function formatLocalISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalISO(iso) {
+      const parts = iso.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            activePhase: parsed.activePhase || (SEED.phases.find(p => p.Active)?.Phase || "Dec"),
+            planStartDate: parsed.planStartDate || SEED.startDate,
+            ptCues: parsed.ptCues || JSON.parse(JSON.stringify(SEED.defaultPtCues)),
+            logs: parsed.logs || {}
+          };
+        }
+      } catch (e) {
+        console.error("State load error", e);
+      }
+      return {
+        activePhase: SEED.phases.find(p => p.Active)?.Phase || "Dec",
+        planStartDate: SEED.startDate,
+        ptCues: JSON.parse(JSON.stringify(SEED.defaultPtCues)),
+        logs: {}
+      };
+    }
+
+    let state = loadState();
+    let currentDateISO = formatLocalISO(new Date());
+    let editingCues = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function ensureDayLog(iso) {
+      if (!state.logs[iso]) {
+        state.logs[iso] = { completedTasks: {}, anchors: {}, gut: "", notes: "" };
+      }
+      return state.logs[iso];
+    }
+
+    function getTrainingWeekInfo(iso) {
+      const start = parseLocalISO(state.planStartDate);
+      const cur = parseLocalISO(iso);
+      const diffDays = Math.floor((cur - start) / 86400000);
+      if (diffDays < 0) {
+        return { weekNum: 0, daysUntilStart: Math.abs(diffDays), isCutbackWeek: false };
+      }
+      const weekNum = Math.floor(diffDays / 7) + 1;
+      return { weekNum, daysUntilStart: 0, isCutbackWeek: weekNum % 4 === 0 };
+    }
+
+    function getTasksForDay(dayShort) {
+      return SEED.weeklyTemplate
+        .map((t, idx) => ({ ...t, _id: `${t.Day}_${idx}` }))
+        .filter(t => t.Day === dayShort);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      if (tabName === "today") renderToday();
+      if (tabName === "pt") renderPtAndRules();
+      if (tabName === "phases") renderPhasesTab();
+      if (tabName === "history") renderHistoryTab();
+      window.scrollTo(0, 0);
+    }
+
+    function shiftDate(delta) {
+      const d = parseLocalISO(currentDateISO);
+      d.setDate(d.getDate() + delta);
+      currentDateISO = formatLocalISO(d);
+      renderToday();
+    }
+
+    function goToday() {
+      currentDateISO = formatLocalISO(new Date());
+      renderToday();
+    }
+
+    function onPickDate(val) {
+      if (val) {
+        currentDateISO = val;
+        renderToday();
+      }
+    }
+
+    function renderCueListHtml(cueGroupKey) {
+      const grp = state.ptCues[cueGroupKey];
+      if (!grp) return "";
+      const items = grp.items.map(it =>
+        `<li><span class="cue-name">${escapeHtml(it.name)}:</span> ${escapeHtml(it.cue)}</li>`
+      ).join("");
+      return `<ul class="cue-list">${items}</ul>`;
+    }
+
+    function renderToday() {
+      const d = parseLocalISO(currentDateISO);
+      const todayISO = formatLocalISO(new Date());
+      const dayShort = DAY_NAMES[d.getDay()];
+      const fullDay = FULL_DAYS[d.getDay()];
+      const datePretty = `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+
+      document.getElementById("dateMainLabel").textContent =
+        currentDateISO === todayISO ? `Today · ${fullDay}` : fullDay;
+      document.getElementById("dateSubLabel").textContent = datePretty;
+      document.getElementById("datePicker").value = currentDateISO;
+
+      const phaseObj = SEED.phases.find(p => p.Phase === state.activePhase) || SEED.phases[0];
+      document.getElementById("headerPhaseBtn").textContent = `Phase: ${phaseObj.Phase}`;
+
+      const wk = getTrainingWeekInfo(currentDateISO);
+      const weekLabel = wk.weekNum === 0
+        ? `Starts in ${wk.daysUntilStart} day${wk.daysUntilStart === 1 ? "" : "s"} (${state.planStartDate})`
+        : `Week ${wk.weekNum}${wk.isCutbackWeek ? " · 4th-Week Cutback" : ""}`;
+
+      let cutbackHtml = "";
+      if (wk.isCutbackWeek) {
+        cutbackHtml = `<div class="cutback-alert">Week ${wk.weekNum} Cutback Week: Trim Sunday's long run by ~1/3 to recover well.</div>`;
+      }
+
+      document.getElementById("todayPhaseBanner").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:0.9rem;">Active Phase: ${escapeHtml(phaseObj.Phase)}</strong>
+          <span class="subtle">${escapeHtml(weekLabel)}</span>
+        </div>
+        <div class="subtle" style="margin-top:3px;color:#cbd5e1;">${escapeHtml(phaseObj.Focus)}</div>
+        <div class="phase-grid">
+          <div class="stat-box">
+            <div class="stat-label">Runs / Week</div>
+            <div class="stat-val">${escapeHtml(phaseObj["Runs per Week"])}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Long Run Target</div>
+            <div class="stat-val">${escapeHtml(phaseObj["Long Run Target"])}</div>
+          </div>
+        </div>
+        <div class="subtle" style="margin-top:7px;">&#128225; ${escapeHtml(SEED.stravaNote)}</div>
+        ${cutbackHtml}
+      `;
+
+      // Contextual Rules Banners (Run days & Flow days)
+      const dayTasks = getTasksForDay(dayShort);
+      const hasRun = dayTasks.some(t => t.Category === "Run");
+      const hasFlow = dayTasks.some(t => t.Category === "Flow");
+      let tipsHtml = "";
+
+      if (hasRun) {
+        const runRules = SEED.habitsRules.filter(r => r.Group === "Run-Day Eating");
+        tipsHtml += `
+          <details class="tip-card" ${dayShort === "Sun" ? "open" : ""}>
+            <summary>
+              <span style="color:var(--green);">&#127939; Run-Day Eating &amp; Gut Rules</span>
+              <span class="subtle">Tap to toggle</span>
+            </summary>
+            <ul class="tip-list">
+              ${runRules.map(r => `<li>${escapeHtml(r["Rule / Habit"])}</li>`).join("")}
+            </ul>
+          </details>
+        `;
+      }
+
+      if (hasFlow) {
+        const flowTips = SEED.habitsRules.filter(r => r.Group === "Morning Flow Tip");
+        tipsHtml += `
+          <details class="tip-card">
+            <summary>
+              <span style="color:#93c5fd;">&#129496; Morning Flow Gut Tips</span>
+              <span class="subtle">Tap to toggle</span>
+            </summary>
+            <ul class="tip-list">
+              ${flowTips.map(r => `<li>${escapeHtml(r["Rule / Habit"])}</li>`).join("")}
+            </ul>
+          </details>
+        `;
+      }
+      document.getElementById("contextualTipsContainer").innerHTML = tipsHtml;
+
+      // Render Tasks grouped by Time of Day
+      const dayLog = state.logs[currentDateISO] || { completedTasks: {}, anchors: {}, gut: "", notes: "" };
+      const groups = ["Morning", "Midday / Evening"];
+      let tasksHtml = "";
+
+      let reqTotal = 0;
+      let reqDone = 0;
+
+      groups.forEach(gName => {
+        const gTasks = dayTasks.filter(t => t["Time of Day"] === gName);
+        if (!gTasks.length) return;
+        tasksHtml += `<div class="time-group-label">${escapeHtml(gName)}</div>`;
+        gTasks.forEach(t => {
+          const isDone = !!dayLog.completedTasks[t._id];
+          const isReq = t.Required === "Yes";
+          if (isReq) {
+            reqTotal++;
+            if (isDone) reqDone++;
+          }
+          const catClass = "cat-" + t.Category.replace(/\s+/g, "-");
+          let cueGroupKey = null;
+          if (t.Category === "Daily Block") cueGroupKey = "daily_block";
+          if (t.Category === "PT") cueGroupKey = "pt_3x";
+
+          const drawerId = `cue_${t._id}`;
+          const cueSection = cueGroupKey ? `
+            <button class="cue-toggle-btn" onclick="toggleDrawer('${drawerId}')">View Exercise Cues &#9662;</button>
+            <div class="cue-drawer" id="${drawerId}">
+              ${renderCueListHtml(cueGroupKey)}
+            </div>
+          ` : "";
+
+          tasksHtml += `
+            <div class="task-item ${isDone ? "done" : ""}">
+              <div class="task-row">
+                <button class="check-btn" onclick="toggleTask('${currentDateISO}', '${t._id}')" aria-label="Complete task">
+                  ${isDone ? "&#10003;" : ""}
+                </button>
+                <div class="task-body">
+                  <div class="badges">
+                    <span class="badge ${catClass}">${escapeHtml(t.Category)}</span>
+                    ${!isReq ? `<span class="opt-badge">Optional</span>` : ""}
+                  </div>
+                  <div class="task-title">${escapeHtml(t.Task)}</div>
+                  ${t.Notes ? `<div class="task-note">${escapeHtml(t.Notes)}</div>` : ""}
+                  ${cueSection}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      document.getElementById("tasksContainer").innerHTML = tasksHtml;
+
+      const pct = reqTotal > 0 ? Math.round((reqDone / reqTotal) * 100) : 0;
+      document.getElementById("dayProgressBar").style.width = `${pct}%`;
+      document.getElementById("dayProgressText").textContent = `${reqDone}/${reqTotal} required`;
+
+      // Render Anchors
+      document.getElementById("anchorsContainer").innerHTML = DAILY_ANCHORS.map(a => {
+        const checked = !!(dayLog.anchors && dayLog.anchors[a.id]);
+        return `
+          <button class="anchor-chip ${checked ? "checked" : ""}" onclick="toggleAnchor('${currentDateISO}', '${a.id}')">
+            <span>${checked ? "&#10003;" : "&#9675;"}</span>
+            <span>${escapeHtml(a.label)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Render Gut Comfort & Notes
+      document.getElementById("gutPillsContainer").innerHTML = GUT_LEVELS.map(g => {
+        const sel = dayLog.gut === g.val;
+        return `<button class="gut-pill ${sel ? "selected" : ""}" onclick="selectGut('${currentDateISO}', '${g.val}')">${escapeHtml(g.short)}</button>`;
+      }).join("");
+
+      document.getElementById("dailyNotesInput").value = dayLog.notes || "";
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    }
+
+    function toggleTask(iso, taskId) {
+      const log = ensureDayLog(iso);
+      log.completedTasks[taskId] = !log.completedTasks[taskId];
+      if (!log.completedTasks[taskId]) delete log.completedTasks[taskId];
+      log.phase = state.activePhase;
+      saveState();
+      renderToday();
+    }
+
+    function toggleAnchor(iso, anchorId) {
+      const log = ensureDayLog(iso);
+      if (!log.anchors) log.anchors = {};
+      log.anchors[anchorId] = !log.anchors[anchorId];
+      saveState();
+      renderToday();
+    }
+
+    function selectGut(iso, val) {
+      const log = ensureDayLog(iso);
+      log.gut = log.gut === val ? "" : val;
+      log.phase = state.activePhase;
+      saveState();
+      renderToday();
+    }
+
+    function saveDailyNote(text) {
+      const log = ensureDayLog(currentDateISO);
+      log.notes = text;
+      log.phase = state.activePhase;
+      saveState();
+      const lbl = document.getElementById("saveStatusLabel");
+      lbl.textContent = "Saved ✓";
+    }
+
+    // TAB 2: PT & RULES
+    function renderPtAndRules() {
+      const readEl = document.getElementById("ptCuesReadView");
+      const editEl = document.getElementById("ptCuesEditView");
+      const btn = document.getElementById("toggleEditCuesBtn");
+
+      if (!editingCues) {
+        readEl.style.display = "block";
+        editEl.style.display = "none";
+        btn.textContent = "Edit Cues";
+        readEl.innerHTML = ["daily_block", "pt_3x"].map(key => {
+          const grp = state.ptCues[key];
+          return `
+            <div style="margin-top:10px;padding:11px;background:rgba(15,23,42,0.5);border-radius:12px;border:1px solid var(--border);">
+              <div style="font-weight:700;font-size:0.9rem;color:var(--accent);">${escapeHtml(grp.title)}</div>
+              <div class="subtle" style="margin-bottom:8px;">${escapeHtml(grp.subtitle)}</div>
+              ${renderCueListHtml(key)}
+            </div>
+          `;
+        }).join("");
+      } else {
+        readEl.style.display = "none";
+        editEl.style.display = "block";
+        btn.textContent = "Done Editing";
+        let html = `<div class="subtle" style="margin-bottom:8px;">Update any sets, reps, or kettlebell weights below—changes save immediately to your iPhone.</div>`;
+        ["daily_block", "pt_3x"].forEach(key => {
+          const grp = state.ptCues[key];
+          html += `<div class="time-group-label">${escapeHtml(grp.title)}</div>`;
+          grp.items.forEach((it, idx) => {
+            html += `
+              <div class="edit-cue-row">
+                <input type="text" value="${escapeHtml(it.name)}" placeholder="Exercise name"
+                  oninput="updateCueItem('${key}', ${idx}, 'name', this.value)" />
+                <textarea rows="2" placeholder="Sets, reps, and form cues"
+                  oninput="updateCueItem('${key}', ${idx}, 'cue', this.value)">${escapeHtml(it.cue)}</textarea>
+                <div style="text-align:right;margin-top:4px;">
+                  <button class="btn btn-secondary btn-small" onclick="removeCueItem('${key}', ${idx})">Remove</button>
+                </div>
+              </div>
+            `;
+          });
+          html += `<button class="btn btn-secondary btn-small" onclick="addCueItem('${key}')">+ Add Exercise</button>`;
+        });
+        html += `
+          <div class="btn-row" style="margin-top:14px;">
+            <button class="btn btn-small" onclick="toggleCueEditor()">Save &amp; Done</button>
+            <button class="btn btn-secondary btn-small" onclick="resetDefaultCues()">Reset to Default Cues</button>
+          </div>
+        `;
+        editEl.innerHTML = html;
+      }
+
+      // Render Habits & Rules grouped
+      const groups = [...new Set(SEED.habitsRules.map(r => r.Group))];
+      document.getElementById("rulesByGroupContainer").innerHTML = groups.map(g => {
+        const items = SEED.habitsRules.filter(r => r.Group === g);
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">${escapeHtml(g)}</h2>
+              <span class="subtle">${items.length} rules</span>
+            </div>
+            <ul class="tip-list" style="margin-top:4px;">
+              ${items.map(it => `
+                <li style="margin-bottom:8px;">
+                  <div>${escapeHtml(it["Rule / Habit"])}</div>
+                  <div class="subtle">${escapeHtml(it["Frequency / Timing"])} · ${escapeHtml(it["Applies On"])}</div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleCueEditor() {
+      editingCues = !editingCues;
+      renderPtAndRules();
+      if (!editingCues) showToast("PT cues saved");
+    }
+
+    function updateCueItem(groupKey, idx, field, val) {
+      state.ptCues[groupKey].items[idx][field] = val;
+      saveState();
+    }
+
+    function addCueItem(groupKey) {
+      state.ptCues[groupKey].items.push({ name: "New PT Exercise", cue: "Sets × reps; form cue" });
+      saveState();
+      renderPtAndRules();
+    }
+
+    function removeCueItem(groupKey, idx) {
+      state.ptCues[groupKey].items.splice(idx, 1);
+      saveState();
+      renderPtAndRules();
+    }
+
+    function resetDefaultCues() {
+      state.ptCues = JSON.parse(JSON.stringify(SEED.defaultPtCues));
+      saveState();
+      renderPtAndRules();
+      showToast("Reset to default cues");
+    }
+
+    // TAB 3: PHASES & WEEKLY TEMPLATE
+    function renderPhasesTab() {
+      document.getElementById("planStartInput").value = state.planStartDate;
+
+      document.getElementById("phasesListContainer").innerHTML = SEED.phases.map(p => {
+        const isActive = p.Phase === state.activePhase;
+        return `
+          <div class="phase-card ${isActive ? "active-phase" : ""}" onclick="setActivePhase('${escapeHtml(p.Phase)}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.95rem;">${escapeHtml(p.Phase)}</strong>
+              ${isActive ? `<span class="badge cat-Run">Active Phase</span>` : `<span class="subtle">Tap to activate</span>`}
+            </div>
+            <div style="font-size:0.83rem;color:#cbd5e1;margin:5px 0 8px;">${escapeHtml(p.Focus)}</div>
+            <div class="subtle">Runs/wk: <strong style="color:var(--text);">${escapeHtml(p["Runs per Week"])}</strong> &nbsp;·&nbsp; Long run: <strong style="color:var(--text);">${escapeHtml(p["Long Run Target"])}</strong></div>
+          </div>
+        `;
+      }).join("");
+
+      const orderedDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      document.getElementById("weeklyTemplateOverview").innerHTML = orderedDays.map(day => {
+        const tasks = getTasksForDay(day);
+        return `
+          <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+            <div style="font-weight:700;font-size:0.86rem;margin-bottom:4px;color:var(--accent);">${day} (${tasks.length})</div>
+            ${tasks.map(t => `
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.8rem;margin-bottom:3px;">
+                <span>${escapeHtml(t.Task)} ${t.Required !== "Yes" ? `<span class="subtle">(Optional)</span>` : ""}</span>
+                <span class="subtle" style="white-space:nowrap;">${escapeHtml(t.Category)}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setActivePhase(phaseName) {
+      state.activePhase = phaseName;
+      saveState();
+      renderPhasesTab();
+      document.getElementById("headerPhaseBtn").textContent = `Phase: ${phaseName}`;
+      showToast(`Active phase: ${phaseName}`);
+    }
+
+    function updatePlanStart(val) {
+      if (val) {
+        state.planStartDate = val;
+        saveState();
+        showToast("Start date updated");
+      }
+    }
+
+    // TAB 4: HISTORY & EXPORT
+    function renderHistoryTab() {
+      const dates = Object.keys(state.logs).sort().reverse().filter(iso => {
+        const l = state.logs[iso];
+        const hasTasks = l.completedTasks && Object.keys(l.completedTasks).length > 0;
+        const hasNotes = (l.notes && l.notes.trim() !== "") || (l.gut && l.gut !== "");
+        const hasAnchors = l.anchors && Object.values(l.anchors).some(Boolean);
+        return hasTasks || hasNotes || hasAnchors;
+      });
+
+      document.getElementById("historyCountLabel").textContent =
+        `${dates.length} day${dates.length === 1 ? "" : "s"} logged`;
+
+      if (!dates.length) {
+        document.getElementById("historyListContainer").innerHTML =
+          `<div class="subtle">No logged sessions yet. Check off tasks on the Today tab to build your training log.</div>`;
+        return;
+      }
+
+      document.getElementById("historyListContainer").innerHTML = dates.map(iso => {
+        const l = state.logs[iso];
+        const d = parseLocalISO(iso);
+        const dayShort = DAY_NAMES[d.getDay()];
+        const dayTasks = getTasksForDay(dayShort);
+        const doneCount = dayTasks.filter(t => l.completedTasks && l.completedTasks[t._id]).length;
+
+        return `
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="jumpToDate('${iso}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${iso} (${dayShort})</strong>
+              <span class="badge cat-Run">${doneCount}/${dayTasks.length} tasks</span>
+            </div>
+            ${l.gut ? `<div class="subtle" style="margin-top:3px;">Gut comfort: <strong style="color:var(--text);">${escapeHtml(l.gut)}</strong></div>` : ""}
+            ${l.notes ? `<div style="font-size:0.81rem;color:#cbd5e1;margin-top:3px;">${escapeHtml(l.notes)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToDate(iso) {
+      currentDateISO = iso;
+      switchTab("today");
+    }
+
+    function csvEscape(val) {
+      const s = String(val ?? "");
+      if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function downloadBlob(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportDailyLogCSV() {
+      const rows = [["Date", "Day", "Phase", "Task", "Completed", "Notes / Gut Comfort"]];
+      const dates = Object.keys(state.logs).sort();
+
+      dates.forEach(iso => {
+        const l = state.logs[iso];
+        const d = parseLocalISO(iso);
+        const dayShort = DAY_NAMES[d.getDay()];
+        const dayTasks = getTasksForDay(dayShort);
+        const combinedNote = [l.gut ? `Gut: ${l.gut}` : "", l.notes || ""].filter(Boolean).join(" | ");
+        const phaseName = l.phase || state.activePhase;
+
+        dayTasks.forEach(t => {
+          const done = !!(l.completedTasks && l.completedTasks[t._id]);
+          rows.push([iso, dayShort, phaseName, t.Task, done ? "TRUE" : "FALSE", combinedNote]);
+        });
+      });
+
+      const csvContent = rows.map(r => r.map(csvEscape).join(",")).join("\n");
+      downloadBlob(`2027_Daily_Log_${formatLocalISO(new Date())}.csv`, csvContent, "text/csv;charset=utf-8;");
+      showToast("CSV exported");
+    }
+
+    function exportFullJSON() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      downloadBlob(`2027_Training_Hub_Backup_${formatLocalISO(new Date())}.json`, jsonStr, "application/json");
+      showToast("Backup downloaded");
+    }
+
+    function importFullJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object" && parsed.logs) {
+            state = {
+              activePhase: parsed.activePhase || state.activePhase,
+              planStartDate: parsed.planStartDate || state.planStartDate,
+              ptCues: parsed.ptCues || state.ptCues,
+              logs: parsed.logs
+            };
+            saveState();
+            renderHistoryTab();
+            showToast("Backup restored");
+          } else {
+            alert("That file doesn't look like a valid 2027 Training Hub backup.");
+          }
+        } catch (err) {
+          alert("Could not read JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Initialize on load
+    renderToday();
+  </script>
+</body>
+</html>
