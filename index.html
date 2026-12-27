@@ -40,7 +40,7 @@
       --shadow-sm: 0 2px 10px rgba(25, 48, 70, 0.04);
       --shadow-md: 0 8px 28px rgba(25, 48, 70, 0.12);
 
-      --safe-top: max(env(safe-area-inset-top, 0px), 56px);
+      --safe-top: max(env(safe-area-inset-top, 0px), 44px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
 
@@ -49,22 +49,36 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+    }
+
     body {
       margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      touch-action: pan-y;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--canvas);
       color: var(--navy);
       line-height: 1.45;
-      padding-top: calc(var(--safe-top) + 32px);
+      padding-top: calc(var(--safe-top) + 12px);
       padding-bottom: calc(var(--safe-bottom) + 88px);
-      overscroll-behavior-y: none;
+      overscroll-behavior: none;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
+      width: 100%;
       max-width: 520px;
       margin: 0 auto;
       padding: 0 16px;
+      overflow-x: hidden;
     }
 
     /* Minimal Top Header */
@@ -1138,7 +1152,7 @@
       box-shadow: var(--shadow-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      scroll-margin-top: calc(var(--safe-top) + 32px);
+      scroll-margin-top: calc(var(--safe-top) + 16px);
     }
 
     .week-card.current-week {
@@ -1353,7 +1367,7 @@
       <div class="surface-card">
         <div class="surface-header">
           <h2 class="surface-title">Daily Grounding</h2>
-          <span class="subtle" id="anchorsProgressLabel">0/2</span>
+          <span class="subtle" id="anchorsProgressLabel">0/3</span>
         </div>
         <div class="anchors-grid" id="anchorsContainer"></div>
       </div>
@@ -1624,7 +1638,7 @@
     {
       "Day": "Mon",
       "Time of Day": "Morning",
-      "Task": "20 min morning flow",
+      "Task": "Short Yoga Flow",
       "Category": "Flow",
       "Required": "Yes",
       "Notes": "Start with Mon, Thu, Fri until automatic"
@@ -1688,7 +1702,7 @@
     {
       "Day": "Thu",
       "Time of Day": "Morning",
-      "Task": "20 min morning flow",
+      "Task": "Short Yoga Flow",
       "Category": "Flow",
       "Required": "Yes",
       "Notes": "Start with Mon, Thu, Fri until automatic"
@@ -1720,7 +1734,7 @@
     {
       "Day": "Fri",
       "Time of Day": "Morning",
-      "Task": "20 min morning flow",
+      "Task": "Short Yoga Flow",
       "Category": "Flow",
       "Required": "Yes",
       "Notes": "Start with Mon, Thu, Fri until automatic"
@@ -1927,7 +1941,7 @@
       "title": "Daily Block",
       "taskLabel": "Daily PT",
       "subtitle": "First thing every morning",
-      "requiredCount": 3,
+      "requiredCount": 4,
       "items": [
         {
           "id": "db_breath",
@@ -2631,6 +2645,7 @@
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     const DAILY_ANCHORS = [
+      { id: "morning_walk", label: "Morning walk" },
       { id: "water", label: "Water on waking" },
       { id: "walk", label: "Post-dinner walk" }
     ];
@@ -2741,8 +2756,11 @@
           if (!it.loadRole) it.loadRole = inferLoadRole(it.name, "daily_block");
         });
         const total = Math.max(1, db.items.length);
-        if (typeof db.requiredCount !== "number" || db.requiredCount < 1) db.requiredCount = Math.min(3, total);
-        else if (db.requiredCount > total) db.requiredCount = total;
+        if (!db.thresholdCustomized) {
+          db.requiredCount = total;
+        } else if (typeof db.requiredCount !== "number" || db.requiredCount < 1 || db.requiredCount > total) {
+          db.requiredCount = total;
+        }
       }
 
       if (ptCues.pt_3x) {
@@ -3042,18 +3060,18 @@
         })
         .filter(t => t.Day === dayShort);
 
-      // Start "20 min morning flow" on Sun Dec 27, 2026 (suppress prior to Dec 27; inject on Dec 27)
-      if (iso < "2026-12-27") {
+      // Start "Short Yoga Flow" on Sat Dec 26, 2026 (suppress prior to Dec 26; include on Dec 26–27 pre-plan weekend)
+      if (iso < "2026-12-26") {
         baseTasks = baseTasks.filter(t => t.Category !== "Flow");
-      } else if (iso === "2026-12-27" && !baseTasks.some(t => t.Category === "Flow")) {
+      } else if ((iso === "2026-12-26" || iso === "2026-12-27") && !baseTasks.some(t => t.Category === "Flow")) {
         const flowStarter = {
-          Day: "Sun",
+          Day: dayShort,
           "Time of Day": "Morning",
-          Task: "20 min morning flow",
+          Task: "Short Yoga Flow",
           Category: "Flow",
           Required: "Yes",
           Notes: "",
-          _id: "Sun_flow_20261227"
+          _id: iso === "2026-12-26" ? "Sat_flow_20261226" : "Sun_flow_20261227"
         };
         const ptIdx = baseTasks.findIndex(t => t.Category === "Daily Block");
         if (ptIdx >= 0) baseTasks.splice(ptIdx + 1, 0, flowStarter);
@@ -3129,7 +3147,7 @@
         }
 
         if (dayShort === "Thu" && t.Category === "Flow" && wk.week >= 10 && wk.week <= 26) {
-          t.Task = "20 min morning flow (or 15–20 min easy jog)";
+          t.Task = "Short Yoga Flow (or 15–20 min easy jog)";
           result.push(t);
           return;
         }
@@ -3799,7 +3817,7 @@
         }
 
         if (sport === "yoga" || sport === "pilates") {
-          const looksLikeFlow = title.includes("flow") || title.includes("morning") || (mins > 0 && mins <= 35);
+          const looksLikeFlow = title.includes("flow") || title.includes("short") || title.includes("morning") || (mins > 0 && mins <= 35);
           const looksLikeClass = title.includes("vinyasa") || title.includes("power") || mins >= 40;
           if (looksLikeFlow && flowTasks.length) markDone(flowTasks[0], act);
           else if (looksLikeClass && yogaTasks.length) markDone(yogaTasks[0], act);
@@ -4044,7 +4062,7 @@
 
           const progressPillText = isDone
             ? (ptProg.stravaSatisfiedOnly ? `Done via Strava` : `${ptProg.checkedCount}/${ptProg.total} · Done`)
-            : `${ptProg.checkedCount} of ${ptProg.threshold} req`;
+            : `${ptProg.checkedCount}/${ptProg.threshold}`;
 
           const subItemsHtml = ptProg.items.map(it => {
             const subDone = !!ptProg.checkedMap[it.id];
@@ -4066,7 +4084,7 @@
 
           const thresholdHint = ptProg.threshold < ptProg.total
             ? `Any ${ptProg.threshold} of ${ptProg.total} completes ${escapeHtml(t.Task)}`
-            : `All ${ptProg.total} completes ${escapeHtml(t.Task)}`;
+            : "";
 
           const ptTags = stravaMeta
             ? `<span class="meta-tag synced-tag">${escapeHtml(stravaMeta)}</span>`
@@ -4088,8 +4106,8 @@
               </div>
               <div class="pt-sublist-drawer ${isOpen ? "open" : ""}">
                 ${subItemsHtml}
-                <div class="pt-subfooter">
-                  <span>${thresholdHint}</span>
+                <div class="pt-subfooter" style="${thresholdHint ? "" : "justify-content:flex-end;"}">
+                  ${thresholdHint ? `<span>${thresholdHint}</span>` : ""}
                   ${footerActionHtml}
                 </div>
               </div>
@@ -4476,7 +4494,7 @@
           const grp = state.ptCues[key];
           const total = (grp.items || []).length;
           const req = Math.min(Math.max(1, Number(grp.requiredCount || total)), Math.max(1, total));
-          const ruleBadge = req < total ? `${req} of ${total} marks ${grp.taskLabel} done` : `All ${total} marks ${grp.taskLabel} done`;
+          const ruleBadge = req < total ? `${req} of ${total} marks ${grp.taskLabel} done` : `${total} exercises`;
           return `
             <div style="margin-top:10px;padding:13px 14px;background:var(--canvas);border-radius:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -4553,6 +4571,7 @@
       if (!grp) return;
       const total = Math.max(1, (grp.items || []).length);
       grp.requiredCount = Math.min(Math.max(1, Number(val || total)), total);
+      grp.thresholdCustomized = grp.requiredCount < total;
       saveState();
       showToast(`${grp.taskLabel} threshold: ${grp.requiredCount}/${total}`);
     }
@@ -5085,6 +5104,11 @@
       };
       reader.readAsText(file);
     }
+
+    // Keep horizontal viewport locked at X=0 on iOS touch/focus events
+    window.addEventListener("scroll", () => {
+      if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
+    }, { passive: true });
 
     // Initialize
     renderToday();
